@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DryDock Ops — One UI Maritime ERP</title>
+  <title>Valad-DDops — DryDock Ops Maritime ERP</title>
   <style>
     :root {
       --bg-sea:
@@ -61,7 +61,6 @@
       min-height: 100vh;
     }
 
-    /* Lusion-style interactive water surface cursor canvas */
     #waterSurfaceCanvas {
       position: fixed;
       inset: 0;
@@ -180,6 +179,20 @@
     .menu-item.active { background: linear-gradient(135deg, var(--brass), var(--sea)); color: var(--btn-text); }
 
     .logo-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 6px 12px rgba(12, 40, 59, 0.24));
+    }
+    html[data-theme="dark"] .brand-logo {
+      mix-blend-mode: normal;
+      border-radius: 14px;
+      background: rgba(244, 241, 234, 0.90);
+      padding: 3px;
+    }
     .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
 
     .pill {
@@ -273,36 +286,36 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(12, 42, 62, 0.42);
+      background: rgba(12, 42, 62, 0.36);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      transition: opacity 0.35s ease;
     }
-    #shipLoader.active { display: flex; }
+    #shipLoader.active { display: flex; opacity: 1; }
 
     .loader-glass-card {
       padding: 18px 22px;
       border-radius: 28px;
-      background: rgba(15, 43, 64, 0.72);
+      background: rgba(15, 43, 64, 0.70);
       backdrop-filter: blur(4px);
       border: 1px solid rgba(217, 119, 6, 0.45);
       box-shadow: 0 24px 52px rgba(3, 15, 26, 0.48);
       text-align: center;
-      width: min(460px, 92vw);
+      width: min(480px, 92vw);
     }
   </style>
 </head>
 <body>
-  <!-- Lusion-style water surface cursor trail & ripples -->
   <canvas id="waterSurfaceCanvas" aria-hidden="true"></canvas>
 
-  <div id="shipLoader" role="status" aria-live="polite">
+  <div id="shipLoader" class="active" role="status" aria-live="polite">
     <div class="loader-glass-card">
       <canvas id="animeBowCanvas" width="3840" height="2160" style="width:100%;height:auto;border-radius:18px;display:block;"></canvas>
-      <div style="font-size:13px;font-weight:700;letter-spacing:0.03em;color:#f59e0b;margin-top:8px;">Surging Bow on Tide...</div>
-      <div style="font-size:11px;color:#93bcd6;margin-top:2px;">4K Rive/Motion-UI Maritime Render • 2.5s Transition</div>
+      <div id="loaderTitle" style="font-size:13px;font-weight:700;letter-spacing:0.03em;color:#f59e0b;margin-top:8px;">Captain Guiding Anchor into Drydock...</div>
+      <div style="font-size:11px;color:#93bcd6;margin-top:2px;">4K 3D Maritime Entry Sequence • 2.5s</div>
     </div>
   </div>
 
@@ -322,8 +335,8 @@
         </div>
 
         <div class="logo-lockup">
-          <canvas id="anchorLogoCanvas" width="1024" height="1024" style="width:46px;height:46px;border-radius:12px;display:block;" aria-label="3D Anchor Float and Chain Logo"></canvas>
-          <span class="brand">DryDock Ops</span>
+          <img src="./output.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./output.jpg';}" alt="Valad-DDops Logo" class="brand-logo" />
+          <span class="brand">Valad-DDops</span>
         </div>
 
         <span id="modeBadge" class="pill pill-prod">PRODUCTION (ZERO BASELINE)</span>
@@ -345,6 +358,7 @@
           <option value="prod">Production</option>
           <option value="demo">Demo Sandbox</option>
         </select>
+        <button type="button" onclick="replayEntrySequence()">Replay Dock Entry</button>
         <button type="button" id="themeBtn" onclick="toggleTheme()">Dark</button>
       </div>
     </header>
@@ -564,7 +578,6 @@
     let chartHitBoxes = [];
     let loaderAnimId = null;
 
-    /* Lusion-inspired interactive water-surface ripple & current trail */
     (function initWaterSurface() {
       const canvas = document.getElementById("waterSurfaceCanvas");
       if (!canvas) return;
@@ -619,15 +632,11 @@
 
       function stepWater() {
         ctx.clearRect(0, 0, w, h);
-
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
           rp.r += 1.65;
           rp.alpha *= 0.962;
-          if (rp.r >= rp.maxR || rp.alpha < 0.015) {
-            ripples.splice(i, 1);
-            continue;
-          }
+          if (rp.r >= rp.maxR || rp.alpha < 0.015) { ripples.splice(i, 1); continue; }
           ctx.save();
           ctx.strokeStyle = rp.hue;
           ctx.globalAlpha = rp.alpha;
@@ -635,35 +644,18 @@
           ctx.beginPath();
           ctx.ellipse(rp.x, rp.y, rp.r * 1.18, rp.r * 0.72, -0.06, 0, Math.PI * 2);
           ctx.stroke();
-
-          ctx.globalAlpha = rp.alpha * 0.45;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.ellipse(rp.x, rp.y, rp.r * 0.78, rp.r * 0.48, -0.06, 0, Math.PI * 2);
-          ctx.stroke();
           ctx.restore();
         }
-
         for (let j = droplets.length - 1; j >= 0; j--) {
           const dr = droplets[j];
-          dr.x += dr.vx;
-          dr.y += dr.vy;
-          dr.vx *= 0.94;
-          dr.vy *= 0.94;
-          dr.life -= 0.028;
-          if (dr.life <= 0) {
-            droplets.splice(j, 1);
-            continue;
-          }
+          dr.x += dr.vx; dr.y += dr.vy; dr.vx *= 0.94; dr.vy *= 0.94; dr.life -= 0.028;
+          if (dr.life <= 0) { droplets.splice(j, 1); continue; }
           ctx.save();
           ctx.globalAlpha = dr.life * 0.55;
           ctx.fillStyle = "#0284c7";
-          ctx.beginPath();
-          ctx.arc(dr.x, dr.y, dr.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(dr.x, dr.y, dr.size, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
-
         requestAnimationFrame(stepWater);
       }
       requestAnimationFrame(stepWater);
@@ -682,46 +674,6 @@
       const revComm = base + appVo;
       const expYard = revComm + pendVo;
       return { base, extra, inv, appVo, pendVo, revComm, uninv: revComm - inv, expYard, totalForecast: expYard + extra };
-    }
-
-    function drawAnchorLogo() {
-      const canvas = document.getElementById("anchorLogoCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, 1024, 1024);
-      const bg = ctx.createRadialGradient(320, 260, 80, 512, 512, 620);
-      bg.addColorStop(0, "#164e63"); bg.addColorStop(1, "#082f49");
-      ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(40, 40, 944, 944, 220); ctx.fill();
-
-      const buoy = ctx.createRadialGradient(195, 175, 18, 235, 215, 105);
-      buoy.addColorStop(0, "#f59e0b"); buoy.addColorStop(0.55, "#b45309"); buoy.addColorStop(1, "#78350f");
-      ctx.fillStyle = buoy; ctx.beginPath(); ctx.arc(235, 215, 96, 0, Math.PI * 2); ctx.fill();
-      ctx.lineWidth = 10; ctx.strokeStyle = "#451a03"; ctx.stroke();
-
-      ctx.strokeStyle = "#15803d"; ctx.lineWidth = 14; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(185, 124); ctx.quadraticCurveTo(142, 68, 178, 42);
-      ctx.moveTo(212, 120); ctx.quadraticCurveTo(205, 64, 232, 48); ctx.stroke();
-
-      [{ x: 325, y: 280 }, { x: 386, y: 318 }, { x: 446, y: 356 }].forEach((lk, idx) => {
-        ctx.save(); ctx.translate(lk.x, lk.y); ctx.rotate(0.56);
-        ctx.lineWidth = 18; ctx.strokeStyle = idx % 2 === 0 ? "#d97706" : "#64748b";
-        ctx.beginPath(); ctx.ellipse(0, 0, 38, 20, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-      });
-
-      ctx.fillStyle = "#16a34a"; ctx.beginPath(); ctx.arc(386, 318, 10, 0, Math.PI * 2); ctx.fill();
-      const shaft = ctx.createLinearGradient(490, 420, 565, 860);
-      shaft.addColorStop(0, "#d97706"); shaft.addColorStop(0.45, "#475569"); shaft.addColorStop(1, "#0f172a");
-      ctx.fillStyle = shaft; ctx.beginPath(); ctx.roundRect(506, 445, 42, 415, 18); ctx.fill();
-      ctx.lineWidth = 28; ctx.strokeStyle = "#d97706"; ctx.beginPath(); ctx.arc(527, 402, 52, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = "#475569"; ctx.beginPath(); ctx.roundRect(370, 534, 314, 34, 15); ctx.fill();
-
-      const fluke = ctx.createLinearGradient(250, 660, 800, 880);
-      fluke.addColorStop(0, "#0284c7"); fluke.addColorStop(0.55, "#0d9488"); fluke.addColorStop(1, "#0f766e");
-      ctx.strokeStyle = fluke; ctx.lineWidth = 44; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.arc(527, 635, 250, 0.25, Math.PI - 0.25); ctx.stroke();
-      ctx.fillStyle = "#0284c7";
-      ctx.beginPath(); ctx.moveTo(285, 735); ctx.lineTo(232, 630); ctx.lineTo(352, 668); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(769, 735); ctx.lineTo(702, 668); ctx.lineTo(822, 630); ctx.closePath(); ctx.fill();
     }
 
     function renderChart(comm) {
@@ -795,74 +747,161 @@
       }
     }
 
-    function runAnimeBowLoader(onDone) {
+    function runDockingSequence(customTitle, onDone) {
       const loader = document.getElementById("shipLoader");
       const canvas = document.getElementById("animeBowCanvas");
-      if (!loader || !canvas) return onDone();
+      const titleEl = document.getElementById("loaderTitle");
+      if (titleEl && customTitle) titleEl.textContent = customTitle;
+      if (!loader || !canvas) return onDone && onDone();
+
       loader.classList.add("active");
       const ctx = canvas.getContext("2d");
       const W = canvas.width, H = canvas.height;
       const duration = 2500, start = performance.now();
-      const activeJobs = store().jobs.length;
 
       function frame(now) {
         const elapsed = now - start;
         const t = Math.min(1, elapsed / duration);
-        const springEase = 1 - Math.pow(1 - t, 3);
+        const dockEase = 1 - Math.pow(1 - t, 2.4);
         ctx.clearRect(0, 0, W, H);
 
-        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.64);
-        sky.addColorStop(0, "#0b2545"); sky.addColorStop(0.55, "#1b4965"); sky.addColorStop(1, "#d97706");
-        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * 0.64);
+        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+        sky.addColorStop(0, "#081d33");
+        sky.addColorStop(0.58, "#134263");
+        sky.addColorStop(1, "#b45309");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.58);
 
-        const bobY = Math.sin(elapsed * 0.007) * 28;
-        const roll = Math.sin(elapsed * 0.0055) * 0.025;
-        ctx.save(); ctx.translate(W * 0.5, H * (0.62 - springEase * 0.06) + bobY); ctx.rotate(roll);
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(2420, 760, 1420, 560);
+        ctx.fillStyle = "#d97706";
+        ctx.fillRect(2420, 745, 1420, 24);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(2860, 745); ctx.lineTo(2980, 340); ctx.lineTo(3520, 340);
+        ctx.stroke();
 
-        ctx.fillStyle = "#1e293b"; ctx.fillRect(-16, -660, 32, 340);
-        ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(0, -675, 28, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.roundRect(-340, -340, 680, 260, 34); ctx.fill();
-        ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.roundRect(-270, -285, 540, 66, 16); ctx.fill();
+        const shipX = 760 + dockEase * 620;
+        const shipY = 920 + Math.sin(elapsed * 0.006) * 18;
 
-        ctx.fillStyle = "#0c4a6e";
-        ctx.beginPath(); ctx.moveTo(-720, -90); ctx.lineTo(0, -160); ctx.lineTo(0, 420); ctx.lineTo(-560, 290); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#0284c7";
-        ctx.beginPath(); ctx.moveTo(720, -90); ctx.lineTo(0, -160); ctx.lineTo(0, 420); ctx.lineTo(560, 290); ctx.closePath(); ctx.fill();
+        ctx.save();
+        ctx.translate(shipX, shipY);
 
-        ctx.strokeStyle = "#d97706"; ctx.lineWidth = 24;
-        ctx.beginPath(); ctx.moveTo(-640, 140); ctx.quadraticCurveTo(0, 200, 640, 140); ctx.stroke();
+        const hullGrad = ctx.createLinearGradient(0, -240, 0, 280);
+        hullGrad.addColorStop(0, "#0284c7");
+        hullGrad.addColorStop(1, "#082f49");
+        ctx.fillStyle = hullGrad;
+        ctx.beginPath();
+        ctx.moveTo(-420, -140);
+        ctx.lineTo(780, -140);
+        ctx.lineTo(960, 40);
+        ctx.lineTo(680, 220);
+        ctx.lineTo(-340, 220);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(-360, 110);
+        ctx.lineTo(840, 110);
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.roundRect(120, -290, 380, 155, 24);
+        ctx.fill();
+        ctx.fillStyle = "#d97706";
+        ctx.fillRect(160, -245, 290, 36);
+
+        const capX = 760;
+        const capY = -140;
+        const armAngle = Math.sin(elapsed * 0.008) * 0.18 + 0.35;
+        ctx.save();
+        ctx.translate(capX, capY - 125);
+        ctx.rotate(armAngle);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 20;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(115, 45);
+        ctx.stroke();
         ctx.restore();
 
-        const sea = ctx.createLinearGradient(0, H * 0.60, 0, H);
-        sea.addColorStop(0, "#0d9488"); sea.addColorStop(0.5, "#075985"); sea.addColorStop(1, "#042f49");
-        ctx.fillStyle = sea; ctx.fillRect(0, H * 0.60, W, H * 0.40);
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.roundRect(capX - 28, capY - 145, 56, 125, 18);
+        ctx.fill();
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.arc(capX, capY - 175, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0284c7";
+        ctx.beginPath();
+        ctx.roundRect(capX - 42, capY - 205, 84, 18, 8);
+        ctx.fill();
 
-        const chopAmp = 22 + Math.min(24, activeJobs * 6);
-        for (let w = 0; w < 5; w++) {
-          const wy = H * (0.64 + w * 0.075);
-          ctx.strokeStyle = w % 2 === 0 ? "#d97706" : "#2dd4bf";
-          ctx.lineWidth = 14 - w * 1.5;
+        const dropOffset = Math.min(430, dockEase * 430);
+        const hawseX = 870;
+        const hawseY = 40;
+        const ancY = hawseY + 90 + dropOffset;
+
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 14;
+        ctx.setLineDash([28, 14]);
+        ctx.beginPath();
+        ctx.moveTo(hawseX, hawseY);
+        ctx.lineTo(hawseX, ancY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(hawseX, ancY); ctx.lineTo(hawseX, ancY + 115);
+        ctx.moveTo(hawseX - 42, ancY + 24); ctx.lineTo(hawseX + 42, ancY + 24);
+        ctx.stroke();
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.arc(hawseX, ancY + 75, 54, 0.25, Math.PI - 0.25);
+        ctx.stroke();
+
+        ctx.restore();
+
+        const sea = ctx.createLinearGradient(0, H * 0.56, 0, H);
+        sea.addColorStop(0, "#0d9488");
+        sea.addColorStop(0.55, "#075985");
+        sea.addColorStop(1, "#042f49");
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, H * 0.56, W, H * 0.44);
+
+        const splashX = shipX + 870;
+        const splashY = shipY + 150;
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 10;
+        for (let ring = 1; ring <= 3; ring++) {
+          const rad = (ring * 75 + ((elapsed * 0.14) % 90));
           ctx.beginPath();
-          for (let x = 0; x <= W; x += 120) {
-            const crest = wy + Math.sin((x + elapsed * 0.45) * 0.004 + w) * chopAmp;
-            if (x === 0) ctx.moveTo(x, crest); else ctx.lineTo(x, crest);
-          }
+          ctx.ellipse(splashX, splashY, rad * 1.4, rad * 0.35, 0, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        [{ x: 960, y: 420, s: 1.0 }, { x: 1860, y: 290, s: 1.15 }, { x: 2680, y: 400, s: 0.95 }].forEach((g, idx) => {
-          const flap = Math.sin(elapsed * 0.012 + idx) * 55;
-          ctx.save(); ctx.translate(g.x + Math.sin(elapsed * 0.004 + idx) * 65, g.y); ctx.scale(g.s, g.s);
-          ctx.strokeStyle = "#d97706"; ctx.lineWidth = 16; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(-150, flap * 0.4); ctx.quadraticCurveTo(-75, -90 - flap, 0, 0);
-          ctx.quadraticCurveTo(75, -90 - flap, 150, flap * 0.4); ctx.stroke(); ctx.restore();
-        });
-
-        if (t < 1) loaderAnimId = requestAnimationFrame(frame);
-        else { loader.classList.remove("active"); onDone(); }
+        if (t < 1) {
+          loaderAnimId = requestAnimationFrame(frame);
+        } else {
+          loader.classList.remove("active");
+          if (onDone) onDone();
+        }
       }
+
       if (loaderAnimId) cancelAnimationFrame(loaderAnimId);
       loaderAnimId = requestAnimationFrame(frame);
+    }
+
+    function replayEntrySequence() {
+      runDockingSequence("Captain Guiding Anchor into Drydock...", null);
     }
 
     function replayGlassAnim(el) {
@@ -897,7 +936,7 @@
 
     function selectTabWithLoader(name) {
       document.getElementById("navMenu").classList.remove("open");
-      runAnimeBowLoader(() => {
+      runDockingSequence("Docking & Navigating to " + (name.charAt(0).toUpperCase() + name.slice(1)) + "...", () => {
         document.querySelectorAll(".menu-item").forEach((b) => {
           const match = b.dataset.tab === name;
           b.classList.toggle("active", match);
@@ -1029,8 +1068,8 @@
       renderChart(comm);
     }
 
-    drawAnchorLogo();
     renderAll();
+    runDockingSequence("Captain Guiding Anchor into Drydock...", null);
   </script>
 </body>
 </html>
