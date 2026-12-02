@@ -13,7 +13,6 @@ PHASES = [
 ]
 
 BOARD_COLUMNS = ["New", "Pending Approval", "In Progress", "Blocked", "Completed"]
-
 SCOPE_STATES = ["Draft", "Technical Review", "Approved", "Issued", "Returned"]
 AWARD_STATES = ["Proposed", "Approved", "Awarded"]
 EXEC_STATES = ["Planned", "Released", "In Progress", "Reported Complete", "Accepted", "Rework"]
@@ -134,31 +133,11 @@ RESPONSIBILITIES = [
 ]
 
 WORK_LIBRARY = [
-    {
-        "code": "LIB-HULL-01",
-        "discipline": "Hull / Coatings",
-        "template": "Blast & coat tank/hull area per spec rev; record DFT & staging",
-    },
-    {
-        "code": "LIB-STEEL-02",
-        "discipline": "Steel",
-        "template": "Crop & renew steel plates/internals; capture measured kg & witness",
-    },
-    {
-        "code": "LIB-MECH-03",
-        "discipline": "Machinery",
-        "template": "Overhaul valve/pump/assembly with owner vs. yard supply split",
-    },
-    {
-        "code": "LIB-SURV-04",
-        "discipline": "Survey / Tanker",
-        "template": "Class/statutory survey item, TM report, permit & cargo line test",
-    },
-    {
-        "code": "LIB-ELEC-05",
-        "discipline": "Electrical / Automation",
-        "template": "Megger/functional test, alarm/venting verification & isolation sign-off",
-    },
+    {"code": "LIB-HULL-01", "discipline": "Hull / Coatings", "template": "Blast & coat tank/hull area per spec rev; record DFT & staging"},
+    {"code": "LIB-STEEL-02", "discipline": "Steel", "template": "Crop & renew steel plates/internals; capture measured kg & witness"},
+    {"code": "LIB-MECH-03", "discipline": "Machinery", "template": "Overhaul valve/pump/assembly with owner vs. yard supply split"},
+    {"code": "LIB-SURV-04", "discipline": "Survey / Tanker", "template": "Class/statutory survey item, TM report, permit & cargo line test"},
+    {"code": "LIB-ELEC-05", "discipline": "Electrical / Automation", "template": "Megger/functional test, alarm/venting verification & isolation sign-off"},
 ]
 
 DEFAULT_DEMO = {
@@ -167,6 +146,7 @@ DEFAULT_DEMO = {
         "owner_scope": "Oceanic Tankers Fleet",
         "currency": "USD",
         "timezone": "UTC+05:30",
+        "job_prefix": "J-",
         "approval_limit_usd": 25000.0,
         "licence_status": "Active Commercial Demo",
         "support_access": "Scoped (Approved, 14d expiry)",
@@ -193,6 +173,10 @@ DEFAULT_DEMO = {
             "day_0": "2027-02-10",
             "target_undock": "2027-02-28",
             "redelivery": "2027-03-04",
+            "actual_arrival": "2027-02-09",
+            "actual_dock_entry": "2027-02-10",
+            "actual_undock": "Pending",
+            "actual_redelivery": "Pending",
             "budget_usd": 100000.0,
             "owner_extra_usd": 12000.0,
             "invoiced_usd": 60000.0,
@@ -234,69 +218,40 @@ DEFAULT_DEMO = {
         }
     ],
     "bids": [
-        {
-            "yard": "Yard Alpha",
-            "rev": "Rev 1",
-            "currency": "USD",
-            "rate": 40.0,
-            "qty": 100.0,
-            "staging": 0.0,
-            "total": 4000.0,
-            "status": "Complete",
-        },
-        {
-            "yard": "Yard Beta",
-            "rev": "Rev 1",
-            "currency": "USD",
-            "rate": 35.0,
-            "qty": 100.0,
-            "staging": 800.0,
-            "total": 4300.0,
-            "status": "Complete",
-        },
+        {"yard": "Yard Alpha", "rev": "Rev 1", "currency": "USD", "rate": 40.0, "qty": 100.0, "staging": 0.0, "total": 4000.0, "status": "Complete"},
+        {"yard": "Yard Beta", "rev": "Rev 1", "currency": "USD", "rate": 35.0, "qty": 100.0, "staging": 800.0, "total": 4300.0, "status": "Complete"},
     ],
     "variations": [
-        {
-            "ref": "VO-001",
-            "job_no": "J-042",
-            "kind": "Addition",
-            "state": "Approved",
-            "delta_usd": 8000.0,
-            "reason": "Steel renewal & tank top pitting",
-        },
-        {
-            "ref": "VO-002",
-            "job_no": "J-042",
-            "kind": "Omission",
-            "state": "Approved",
-            "delta_usd": -3000.0,
-            "reason": "Removed redundant valve swap",
-        },
-        {
-            "ref": "VO-003",
-            "job_no": "J-042",
-            "kind": "Addition",
-            "state": "Raised",
-            "delta_usd": 2000.0,
-            "reason": "Extra tank coating touch-up pending review",
-        },
+        {"ref": "VO-001", "job_no": "J-042", "kind": "Addition", "state": "Approved", "delta_usd": 8000.0, "reason": "Steel renewal & tank top pitting"},
+        {"ref": "VO-002", "job_no": "J-042", "kind": "Omission", "state": "Approved", "delta_usd": -3000.0, "reason": "Removed redundant valve swap"},
+        {"ref": "VO-003", "job_no": "J-042", "kind": "Addition", "state": "Raised", "delta_usd": 2000.0, "reason": "Extra tank coating touch-up pending review"},
     ],
     "materials": [
+        {"item": "BV-14 Seal Kit", "job_no": "J-042", "supply": "Owner Supply", "qty_req": "1 set", "eta": "2027-02-14", "status": "Partial / Shortage"}
+    ],
+    "tanks_and_repairs": [
         {
-            "item": "BV-14 Seal Kit",
-            "job_no": "J-042",
-            "supply": "Owner Supply",
-            "qty_req": "1 set",
-            "eta": "2027-02-14",
-            "status": "Partial / Shortage",
+            "id": "TNK-2P",
+            "tank_or_item": "No. 2 Port Wing Tank & Cargo Line",
+            "class_or_permit": "Class ESP + Hot/Gas Permit (Valid)",
+            "est_qty": "250 kg / 120 m2",
+            "meas_qty": "265 kg / 120 m2",
+            "accepted_qty": "265 kg (Signed)",
+            "disposition": "Awaiting Class TM Sign-off",
+        }
+    ],
+    "daily_reports": [
+        {
+            "date": "2027-02-12",
+            "rev": "Rev 0 (Frozen)",
+            "yesterday": "Tank top cleaning & staging setup",
+            "next_shift": "Valve overhaul & hydro test prep",
+            "blockers": "BV-14 owner seal kit ETA 2027-02-14",
+            "forecast_redelivery": "2027-03-04",
         }
     ],
     "audit": [
-        {
-            "time": "2026-12-02 10:00 UTC",
-            "actor": "Superintendent",
-            "action": "Demo sandbox initialized with J-042, bids, materials & VOs",
-        }
+        {"time": "2026-12-02 10:00 UTC", "actor": "Superintendent", "action": "Demo sandbox initialized with J-042, bids, tanks & daily report"}
     ],
 }
 
@@ -308,6 +263,7 @@ def empty_prod_state() -> dict:
             "owner_scope": "Unassigned Fleet",
             "currency": "USD",
             "timezone": "UTC",
+            "job_prefix": "J-",
             "approval_limit_usd": 10000.0,
             "licence_status": "Zero-Data Production Baseline",
             "support_access": "None (Restricted)",
@@ -319,6 +275,8 @@ def empty_prod_state() -> dict:
         "bids": [],
         "variations": [],
         "materials": [],
+        "tanks_and_repairs": [],
+        "daily_reports": [],
         "audit": [
             {
                 "time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -341,11 +299,7 @@ def compute_commercials(store: dict) -> dict:
     award_base = sum(float(e.get("budget_usd") or 0.0) for e in store["events"])
     owner_extra = sum(float(e.get("owner_extra_usd") or 0.0) for e in store["events"])
     invoiced = sum(float(e.get("invoiced_usd") or 0.0) for e in store["events"])
-    retention_pct = (
-        float(store["events"][0].get("retention_pct") or 5.0)
-        if store["events"]
-        else 5.0
-    )
+    retention_pct = float(store["events"][0].get("retention_pct") or 5.0) if store["events"] else 5.0
 
     approved_delta = sum(
         float(v.get("delta_usd") or 0.0)
@@ -418,6 +372,8 @@ def index():
         bids=store["bids"],
         variations=store["variations"],
         materials=store["materials"],
+        tanks_and_repairs=store["tanks_and_repairs"],
+        daily_reports=store["daily_reports"],
         audit=store["audit"],
         responsibilities=role_steps,
         comm=comm,
@@ -437,19 +393,16 @@ def add_record():
     if kind == "workspace":
         store["workspace"].update(
             {
-                "org_name": (data.get("org_name") or "").strip()
-                or store["workspace"]["org_name"],
-                "owner_scope": (data.get("owner_scope") or "").strip()
-                or store["workspace"]["owner_scope"],
+                "org_name": (data.get("org_name") or "").strip() or store["workspace"]["org_name"],
+                "owner_scope": (data.get("owner_scope") or "").strip() or store["workspace"]["owner_scope"],
                 "currency": (data.get("currency") or "USD").strip(),
                 "timezone": (data.get("timezone") or "UTC").strip(),
+                "job_prefix": (data.get("job_prefix") or "J-").strip(),
                 "approval_limit_usd": float(data.get("approval_limit_usd") or 10000.0),
                 "support_access": (data.get("support_access") or "None (Restricted)").strip(),
             }
         )
-        store["audit"].insert(
-            0, {"time": now, "actor": actor, "action": "Updated workspace & authority rules"}
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": "Updated workspace & authority rules"})
         return jsonify({"ok": True})
 
     if kind == "vessel":
@@ -461,15 +414,12 @@ def add_record():
             "name": name,
             "imo": (data.get("imo") or "").strip() or "N/A",
             "vessel_type": (data.get("vessel_type") or "Cargo / Tanker").strip(),
-            "owner": (data.get("owner") or "").strip()
-            or store["workspace"]["owner_scope"],
+            "owner": (data.get("owner") or "").strip() or store["workspace"]["owner_scope"],
             "yard": (data.get("yard") or "").strip() or "TBD",
             "location": (data.get("location") or "").strip() or "TBD",
         }
         store["vessels"].append(v)
-        store["audit"].insert(
-            0, {"time": now, "actor": actor, "action": f"Added vessel {v['name']} ({v['id']})"}
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Added vessel {v['name']} ({v['id']})"})
         return jsonify({"ok": True})
 
     if kind == "event":
@@ -479,8 +429,7 @@ def add_record():
             return jsonify({"error": "Vessel and title required"}), 400
         ev = {
             "id": f"DD-{len(store['events']) + 101}",
-            "code": (data.get("code") or "").strip()
-            or f"CODE-{len(store['events']) + 1}",
+            "code": (data.get("code") or "").strip() or f"CODE-{len(store['events']) + 1}",
             "vessel": vessel,
             "title": title,
             "phase": (data.get("phase") or "Scope & Spec").strip(),
@@ -488,20 +437,17 @@ def add_record():
             "day_0": (data.get("day_0") or "TBD").strip(),
             "target_undock": (data.get("target_undock") or "TBD").strip(),
             "redelivery": (data.get("redelivery") or "TBD").strip(),
+            "actual_arrival": (data.get("actual_arrival") or "Pending").strip(),
+            "actual_dock_entry": (data.get("actual_dock_entry") or "Pending").strip(),
+            "actual_undock": (data.get("actual_undock") or "Pending").strip(),
+            "actual_redelivery": (data.get("actual_redelivery") or "Pending").strip(),
             "budget_usd": float(data.get("budget_usd") or 0.0),
             "owner_extra_usd": float(data.get("owner_extra_usd") or 0.0),
             "invoiced_usd": float(data.get("invoiced_usd") or 0.0),
             "retention_pct": float(data.get("retention_pct") or 5.0),
         }
         store["events"].append(ev)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Created docking event {ev['id']} [{ev['phase']}]",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Created docking event {ev['id']} [{ev['phase']}]"})
         return jsonify({"ok": True})
 
     if kind == "nomination":
@@ -519,14 +465,7 @@ def add_record():
             "defer_note": (data.get("defer_note") or "").strip(),
         }
         store["nominations"].append(nom)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Logged nomination {nom['id']} ({nom['review_action']})",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Logged nomination {nom['id']} ({nom['review_action']})"})
         return jsonify({"ok": True})
 
     if kind == "job":
@@ -565,14 +504,7 @@ def add_record():
             "warranty_end": (data.get("warranty_end") or "12M Post-Redelivery").strip(),
         }
         store["jobs"].append(job)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Saved job {job['job_no']} ({job['rev']}) [{job['scope_state']} / {job['exec_state']}]",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Saved job {job['job_no']} ({job['rev']}) [{job['scope_state']} / {job['exec_state']}]"})
         return jsonify({"ok": True})
 
     if kind == "bid":
@@ -595,14 +527,7 @@ def add_record():
             "status": "Incomplete (Staging Unpriced)" if incomplete else "Complete",
         }
         store["bids"].append(bid)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Recorded bid from {yard} ({bid['status']})",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Recorded bid from {yard} ({bid['status']})"})
         return jsonify({"ok": True})
 
     if kind == "variation":
@@ -618,14 +543,7 @@ def add_record():
             "reason": (data.get("reason") or "Scope variation").strip(),
         }
         store["variations"].append(vo)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Logged variation {vo['ref']} [{vo['state']}]",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Logged variation {vo['ref']} [{vo['state']}]"})
         return jsonify({"ok": True})
 
     if kind == "material":
@@ -641,14 +559,40 @@ def add_record():
             "status": (data.get("status") or "Open").strip(),
         }
         store["materials"].append(mat)
-        store["audit"].insert(
-            0,
-            {
-                "time": now,
-                "actor": actor,
-                "action": f"Logged material {mat['item']} [{mat['status']}]",
-            },
-        )
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Logged material {mat['item']} [{mat['status']}]"})
+        return jsonify({"ok": True})
+
+    if kind == "tank_repair":
+        tank_or_item = (data.get("tank_or_item") or "").strip()
+        if not tank_or_item:
+            return jsonify({"error": "Tank or repair item required"}), 400
+        tr = {
+            "id": f"TR-{len(store['tanks_and_repairs']) + 1:02d}",
+            "tank_or_item": tank_or_item,
+            "class_or_permit": (data.get("class_or_permit") or "Permit / Survey Pending").strip(),
+            "est_qty": (data.get("est_qty") or "0").strip(),
+            "meas_qty": (data.get("meas_qty") or "0").strip(),
+            "accepted_qty": (data.get("accepted_qty") or "Pending Sign-off").strip(),
+            "disposition": (data.get("disposition") or "Under Review").strip(),
+        }
+        store["tanks_and_repairs"].append(tr)
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Logged tank/repair {tr['id']} ({tr['disposition']})"})
+        return jsonify({"ok": True})
+
+    if kind == "daily_report":
+        yesterday = (data.get("yesterday") or "").strip()
+        if not yesterday:
+            return jsonify({"error": "Yesterday work summary required"}), 400
+        dr = {
+            "date": (data.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d")).strip(),
+            "rev": (data.get("rev") or "Rev 0 (Frozen)").strip(),
+            "yesterday": yesterday,
+            "next_shift": (data.get("next_shift") or "Continue scheduled work").strip(),
+            "blockers": (data.get("blockers") or "None").strip(),
+            "forecast_redelivery": (data.get("forecast_redelivery") or "On Baseline").strip(),
+        }
+        store["daily_reports"].append(dr)
+        store["audit"].insert(0, {"time": now, "actor": actor, "action": f"Issued frozen daily report for {dr['date']} ({dr['rev']})"})
         return jsonify({"ok": True})
 
     return jsonify({"error": "Unsupported record type"}), 400
