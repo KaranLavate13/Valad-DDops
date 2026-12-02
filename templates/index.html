@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DryDock Ops — One UI Maritime ERP</title>
+  <style>
+    :root {
+      --bg-sea:
+        radial-gradient(circle at 15% 12%, rgba(217, 119, 6, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(14, 165, 233, 0.26), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(20, 184, 166, 0.18), transparent 48%),
+        linear-gradient(160deg, #061624 0%, #0a2234 55%, #0f2738 100%);
+      --glass-card: rgba(11, 34, 51, 0.70);
+      --glass-elev: rgba(16, 46, 68, 0.70);
+      --glass-ctrl: rgba(21, 58, 84, 0.70);
+      --border: rgba(125, 211, 252, 0.22);
+      --text: #ddeeff;
+      --muted: #93bcd6;
+      --brass: #d97706;
+      --gold: #eab308;
+      --copper: #b45309;
+      --sea: #0d9488;
+      --signal: #0284c7;
+      --rose: #e11d48;
+      --btn-text: #061520;
+      --depth-elev: 0 18px 36px rgba(2, 10, 18, 0.46), 0 6px 14px rgba(13, 148, 136, 0.16), inset 0 1px 0 rgba(125, 211, 252, 0.16);
+      --depth-active: 0 22px 44px rgba(2, 10, 18, 0.56), 0 0 24px rgba(217, 119, 6, 0.30), inset 0 1px 0 rgba(250, 204, 21, 0.32);
+    }
+
+    html[data-theme="light"] {
+      --bg-sea:
+        radial-gradient(circle at 14% 12%, rgba(180, 83, 9, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(3, 105, 161, 0.20), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.18), transparent 48%),
+        linear-gradient(160deg, #d3e6ef 0%, #dfeef4 55%, #d6ebe6 100%);
+      --glass-card: rgba(209, 231, 242, 0.70);
+      --glass-elev: rgba(196, 223, 237, 0.70);
+      --glass-ctrl: rgba(181, 214, 231, 0.70);
+      --border: rgba(12, 74, 110, 0.22);
+      --text: #0c283b;
+      --muted: #2f536b;
+      --brass: #b45309;
+      --gold: #ca8a04;
+      --copper: #92400e;
+      --sea: #0f766e;
+      --signal: #0369a1;
+      --rose: #be123c;
+      --btn-text: #fef3c7;
+      --depth-elev: 0 16px 32px rgba(12, 40, 59, 0.15), 0 6px 12px rgba(15, 118, 110, 0.12), inset 0 1px 0 rgba(254, 243, 199, 0.45);
+      --depth-active: 0 20px 40px rgba(12, 40, 59, 0.22), 0 0 22px rgba(180, 83, 9, 0.24), inset 0 1px 0 rgba(253, 224, 71, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg-sea);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: var(--glass-card);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid var(--border);
+      box-shadow: var(--depth-elev);
+    }
+
+    .glass-elev {
+      background: var(--glass-elev);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid var(--border);
+      box-shadow: var(--depth-elev);
+      transform: translateY(-2px);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    @keyframes glassSheen {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      35% { opacity: 0.55; }
+      100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+    }
+
+    @keyframes activeGlassPulse {
+      0% { transform: translateY(-2px) scale(0.99); }
+      100% { transform: translateY(-4px) scale(1.01); }
+    }
+
+    .active-glass {
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--depth-active);
+      border-color: var(--brass);
+      animation: activeGlassPulse 0.28s ease forwards;
+    }
+
+    .active-glass::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -40%;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.28), transparent);
+      pointer-events: none;
+      animation: glassSheen 1.4s ease-out;
+    }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 20px 22px 60px; }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 26px;
+      position: relative;
+      z-index: 40;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .menu-wrap { position: relative; }
+
+    .menu-btn {
+      background: linear-gradient(135deg, var(--brass), var(--sea));
+      color: var(--btn-text);
+      border: none;
+      border-radius: 18px;
+      padding: 9px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--depth-elev);
+    }
+
+    .menu-drawer {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      min-width: 248px;
+      border-radius: 22px;
+      padding: 8px;
+      z-index: 60;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-drawer.open { display: flex; }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: rgba(217, 119, 6, 0.16);
+      border-color: var(--border);
+    }
+
+    .menu-item.active {
+      background: linear-gradient(135deg, var(--brass), var(--sea));
+      color: var(--btn-text);
+    }
+
+    .logo-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--glass-ctrl);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+    .pill-prod { color: var(--sea); }
+    .pill-demo { color: var(--brass); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    select, input, button {
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--glass-ctrl);
+      backdrop-filter: blur(3px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 13px;
+    }
+
+    button { cursor: pointer; font-weight: 600; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    button:hover { transform: translateY(-2px); border-color: var(--brass); box-shadow: var(--depth-elev); }
+
+    button.marine-btn {
+      background: linear-gradient(135deg, var(--brass), var(--sea));
+      color: var(--btn-text);
+      border: none;
+      font-weight: 700;
+      box-shadow: var(--depth-elev);
+    }
+
+    button.hull-btn {
+      background: linear-gradient(135deg, var(--signal), var(--sea));
+      color: var(--btn-text);
+      border: none;
+      font-weight: 700;
+      box-shadow: var(--depth-elev);
+    }
+
+    .hero { padding: 24px 6px 14px; }
+    .hero h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+    .phase-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .phase-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--glass-ctrl);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .interactive-card { cursor: pointer; }
+    .interactive-card:hover { transform: translateY(-3px); border-color: var(--brass); box-shadow: var(--depth-active); }
+
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 16px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .kpi-lbl { font-size: 12px; color: var(--muted); }
+    .kpi-num { font-size: 25px; font-weight: 700; margin-top: 5px; }
+    .kpi-hint { font-size: 11px; color: var(--brass); margin-top: 4px; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .phase-card-lbl { font-size: 12px; font-weight: 700; color: var(--brass); margin-bottom: 6px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; }
+
+    .audit-item { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .audit-item:last-child { border-bottom: none; }
+
+    .col-box { border-radius: 20px; padding: 14px; min-height: 150px; }
+    .col-title { font-weight: 700; font-size: 13px; margin-bottom: 10px; color: var(--brass); }
+    .job-mini { padding: 10px; border-radius: 16px; margin-bottom: 8px; background: var(--glass-ctrl); border: 1px solid var(--border); font-size: 12px; }
+
+    .viz-box {
+      width: 100%;
+      height: 270px;
+      border-radius: 20px;
+      background: rgba(186, 216, 232, 0.52);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 10px rgba(12, 40, 59, 0.14);
+    }
+
+    html[data-theme="dark"] .viz-box {
+      background: rgba(12, 37, 56, 0.56);
+    }
+
+    #exportBox {
+      width: 100%;
+      min-height: 180px;
+      margin-top: 10px;
+      border-radius: 18px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--glass-ctrl);
+      border: 1px solid var(--border);
+    }
+
+    #shipLoader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(12, 42, 62, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    #shipLoader.active { display: flex; }
+
+    .loader-glass-card {
+      padding: 18px 22px;
+      border-radius: 28px;
+      background: rgba(15, 43, 64, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      box-shadow: 0 24px 52px rgba(3, 15, 26, 0.48);
+      text-align: center;
+      width: min(460px, 92vw);
+    }
+  </style>
+</head>
+<body>
+  <!-- 2.5s 4K-Res 3D/Anime Bow-Forward Tide + Sea Gulls Overlay -->
+  <div id="shipLoader" role="status" aria-live="polite">
+    <div class="loader-glass-card">
+      <canvas id="animeBowCanvas" width="3840" height="2160" style="width:100%;height:auto;border-radius:18px;display:block;"></canvas>
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.03em;color:#f59e0b;margin-top:8px;">Surging Bow on Tide...</div>
+      <div style="font-size:11px;color:#93bcd6;margin-top:2px;">4K 3D Anime Maritime Render • 2.5s Transition</div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <header class="top-bar glass-elev">
+      <div class="left-group">
+        <div class="menu-wrap">
+          <button type="button" class="menu-btn" onclick="toggleMenu(event)">☰ Menu</button>
+          <div id="navMenu" class="menu-drawer glass-elev">
+            <button type="button" class="menu-item active active-glass" data-tab="overview" onclick="selectTabWithLoader('overview')">Overview</button>
+            <button type="button" class="menu-item" data-tab="phases" onclick="selectTabWithLoader('phases')">Phases ({{ responsibilities|length }})</button>
+            <button type="button" class="menu-item" data-tab="fleet" onclick="selectTabWithLoader('fleet')">Fleet & Scope</button>
+            <button type="button" class="menu-item" data-tab="execution" onclick="selectTabWithLoader('execution')">Jobs, Board & Spares</button>
+            <button type="button" class="menu-item" data-tab="commercial" onclick="selectTabWithLoader('commercial')">Bids, VOs & Closeout</button>
+            <button type="button" class="menu-item" data-tab="governance" onclick="selectTabWithLoader('governance')">Workspace, Export & Demo</button>
+          </div>
+        </div>
+
+        <div class="logo-lockup">
+          <canvas id="anchorLogoCanvas" width="1024" height="1024" style="width:46px;height:46px;border-radius:12px;display:block;" aria-label="3D Anchor Float and Chain Logo"></canvas>
+          <span class="brand">DryDock Ops</span>
+        </div>
+
+        <span class="pill {{ 'pill-demo' if mode == 'demo' else 'pill-prod' }}">
+          {{ 'DEMO SANDBOX' if mode == 'demo' else 'PRODUCTION (ZERO BASELINE)' }}
+        </span>
+      </div>
+
+      <div class="controls">
+        <select id="roleSelect" onchange="go()">
+          {% for k, v in roles.items() %}
+            <option value="{{ k }}" {{ 'selected' if k == role else '' }}>{{ v }}</option>
+          {% endfor %}
+        </select>
+        <select id="modeSelect" onchange="go()">
+          <option value="prod" {{ 'selected' if mode == 'prod' else '' }}>Production</option>
+          <option value="demo" {{ 'selected' if mode == 'demo' else '' }}>Demo Sandbox</option>
+        </select>
+        <button type="button" onclick="toggleTheme()">{{ 'Dark' if theme == 'light' else 'Light' }}</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="activeSectionTitle">Overview</h1>
+      <p>
+        Lead: <strong>{{ role_label }}</strong> •
+        Revised Commitment: <strong>${{ "{:,.0f}".format(comm.revised_commitment) }}</strong> •
+        Expected Yard Cost: <strong>${{ "{:,.0f}".format(comm.expected_yard_cost) }}</strong> •
+        Total Docking Forecast: <strong>${{ "{:,.0f}".format(comm.total_docking_cost) }}</strong>
+      </p>
+      <div class="phase-row">
+        {% for p in phases %}
+          <span class="phase-pill">{{ loop.index }}. {{ p }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- MAIN HOMEPAGE: OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid-4">
+        <div class="card glass-elev interactive-card" onclick="focusRegion('indian_ocean', 'Vessels Hub — Indian Ocean / Colombo', this)">
+          <div class="kpi-lbl">Vessels</div>
+          <div class="kpi-num">{{ vessels|length }}</div>
+          <div class="kpi-hint">Click to pan map: Indian Ocean ↗</div>
+        </div>
+        <div class="card glass-elev interactive-card" onclick="focusRegion('singapore_strait', 'Docking Events — Malacca & Singapore', this)">
+          <div class="kpi-lbl">Docking Events</div>
+          <div class="kpi-num">{{ events|length }}</div>
+          <div class="kpi-hint">Click to pan map: Singapore Strait ↗</div>
+        </div>
+        <div class="card glass-elev interactive-card" onclick="focusRegion('north_sea', 'Repair & Jobs — North Sea / Rotterdam', this)">
+          <div class="kpi-lbl">Jobs</div>
+          <div class="kpi-num">{{ jobs|length }}</div>
+          <div class="kpi-hint">Click to pan map: North Sea ↗</div>
+        </div>
+        <div class="card glass-elev interactive-card" onclick="focusRegion('gulf_coast', 'Commercial Ledger — Gulf & Atlantic', this)">
+          <div class="kpi-lbl">Uninvoiced Balance</div>
+          <div class="kpi-num">${{ "{:,.0f}".format(comm.uninvoiced) }}</div>
+          <div class="kpi-hint">Click to pan map: Gulf / Atlantic ↗</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card glass-elev">
+          <h2>Interactive Commercial & Forecast Graph</h2>
+          <div class="muted" id="chartCaption" style="margin-bottom:10px;">Click any 3D column to inspect value & pan maritime map.</div>
+          <div class="viz-box">
+            <canvas id="costChartCanvas" width="3840" height="1680" style="width:100%;height:100%;display:block;cursor:pointer;" onclick="handleChartClick(event)"></canvas>
+          </div>
+        </div>
+
+        <div class="card glass-elev">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 style="margin:0;">World Maritime & Drydock Map</h2>
+            <button type="button" onclick="resetMapView()" style="padding:5px 11px;font-size:11px;">Reset World Zoom</button>
+          </div>
+          <div class="muted" id="mapCaption" style="margin-bottom:10px;">
+            World view active • Click cards or graph bars to zoom & pan.
+          </div>
+          <div class="viz-box">
+            <svg id="worldMap" viewBox="0 0 3840 1664" width="100%" height="100%" aria-label="4K World Maritime Map">
+              <defs>
+                <linearGradient id="ocean4k" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0d4f73" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#07283d" stop-opacity="0.90" />
+                </linearGradient>
+                <linearGradient id="landmass3d" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0d9488" stop-opacity="0.18" />
+                </linearGradient>
+              </defs>
+              <g id="mapViewport" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 1920px 832px;">
+                <rect x="0" y="0" width="3840" height="1664" fill="url(#ocean4k)" />
+                <line x1="0" y1="832" x2="3840" y2="832" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="18 18" />
+                <line x1="1920" y1="0" x2="1920" y2="1664" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="18 18" />
+
+                <path d="M480,288 L928,268 L1036,525 L800,716 L928,845 L1165,1011 L1024,1395 L832,1433 L780,1056 L608,780 L435,544 Z"
+                      fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
+                <path d="M1676,268 L2124,256 L2208,550 L1996,678 L2278,857 L2201,1267 L1958,1305 L1843,928 L1676,736 Z"
+                      fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
+                <path d="M2240,281 L3168,294 L3360,627 L3040,870 L2700,806 L2464,998 L2272,716 Z"
+                      fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
+                <ellipse cx="3123" cy="1254" rx="218" ry="140" fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
+
+                <circle cx="1907" cy="410" r="54" fill="#0284c7" fill-opacity="0.26" />
+                <circle id="pin-north_sea" cx="1907" cy="410" r="24" fill="#0284c7" stroke="#eab308" stroke-width="5" />
+                <text x="1907" y="362" text-anchor="middle" fill="#f59e0b" font-size="44" font-weight="700">North Sea</text>
+
+                <circle cx="2592" cy="858" r="54" fill="#d97706" fill-opacity="0.26" />
+                <circle id="pin-indian_ocean" cx="2592" cy="858" r="24" fill="#d97706" stroke="#fde047" stroke-width="5" />
+                <text x="2592" y="936" text-anchor="middle" fill="#fbbf24" font-size="44" font-weight="700">Indian Ocean</text>
+
+                <circle cx="2892" cy="908" r="54" fill="#0d9488" fill-opacity="0.26" />
+                <circle id="pin-singapore_strait" cx="2892" cy="908" r="24" fill="#0d9488" stroke="#f59e0b" stroke-width="5" />
+                <text x="2960" y="986" text-anchor="middle" fill="#2dd4bf" font-size="44" font-weight="700">Singapore</text>
+
+                <circle cx="845" cy="716" r="54" fill="#b45309" fill-opacity="0.26" />
+                <circle id="pin-gulf_coast" cx="845" cy="716" r="24" fill="#b45309" stroke="#fbbf24" stroke-width="5" />
+                <text x="845" y="668" text-anchor="middle" fill="#fb923c" font-size="44" font-weight="700">Gulf / Atlantic</text>
+
+                <circle id="focusRing" cx="1920" cy="832" r="88" fill="none" stroke="#d97706" stroke-width="9" opacity="0" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h2>Audit & Decision Log</h2>
+        {% for a in audit %}
+          <div class="audit-item"><strong>{{ a.time }}</strong> • <span class="muted">{{ a.actor }}</span> — {{ a.action }}</div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- PHASES -->
+    <section id="tab-phases" class="panel">
+      <div class="card glass-elev">
+        <h2>Phases for {{ role_label }}</h2>
+        <div class="muted">Filtered server-side so only lifecycle phases assigned to your selected lead role appear.</div>
+      </div>
+      <div class="grid-2">
+        {% for s in responsibilities %}
+          <article class="card glass-elev interactive-card" onclick="toggleSelectedCard(this)">
+            <div class="phase-card-lbl">{{ s.phase }} • {{ s.lead }}</div>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.5;">{{ s.action }}</p>
+            <div class="muted"><strong>Deliverable:</strong> {{ s.output }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- FLEET & SCOPE -->
+    <section id="tab-fleet" class="panel">
+      <div class="card glass-elev">
+        <h2>Add Vessel (FR01)</h2>
+        <form onsubmit="save(event, 'vessel')" class="form-grid">
+          <input id="vName" placeholder="Vessel name" required />
+          <input id="vImo" placeholder="IMO number" />
+          <input id="vType" placeholder="Type (Oil Tanker, Bulk...)" />
+          <input id="vOwner" placeholder="Owner" />
+          <input id="vYard" placeholder="Yard" />
+          <input id="vLoc" placeholder="Location / Timezone" />
+          <button type="submit" class="marine-btn">Add Vessel</button>
+        </form>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Create Docking Event (FR01 / FR12 / FR28)</h2>
+        <form onsubmit="save(event, 'event')" class="form-grid">
+          <input id="eVessel" placeholder="Vessel name" required />
+          <input id="eCode" placeholder="Docking code" />
+          <input id="eTitle" placeholder="Event / survey title" required />
+          <select id="ePhase">{% for p in phases %}<option>{{ p }}</option>{% endfor %}</select>
+          <input id="eSurvey" placeholder="Survey scope" />
+          <input id="eDay0" placeholder="Day 0 (YYYY-MM-DD)" />
+          <input id="eUndock" placeholder="Target undock" />
+          <input id="eRedel" placeholder="Redelivery date" />
+          <input id="eBudget" type="number" step="0.01" placeholder="Yard award / budget" />
+          <input id="eExtra" type="number" step="0.01" placeholder="Owner extra cost" />
+          <input id="eInv" type="number" step="0.01" placeholder="Approved invoiced" />
+          <button type="submit" class="hull-btn">Create Event</button>
+        </form>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Work Nomination & Scope Review (FR02–FR03)</h2>
+        <form onsubmit="save(event, 'nomination')" class="form-grid">
+          <input id="nSrc" placeholder="Source ref (e.g. CREW-12)" />
+          <input id="nSpace" placeholder="Space / Tank ID" />
+          <input id="nDesc" placeholder="Defect / survey item" required />
+          <input id="nUrg" placeholder="Urgency" />
+          <input id="nProp" placeholder="Proposer" />
+          <select id="nAct">
+            <option>Included</option>
+            <option>Merged & Included</option>
+            <option>Returned</option>
+            <option>Rejected</option>
+            <option>Deferred</option>
+          </select>
+          <input id="nDef" placeholder="Deferral owner / date / note" />
+          <button type="submit" class="marine-btn">Save Nomination</button>
+        </form>
+        {% if nominations %}
+          <table>
+            <thead><tr><th>ID</th><th>Source</th><th>Space</th><th>Item</th><th>Decision</th><th>Notes</th></tr></thead>
+            <tbody>
+              {% for n in nominations %}
+                <tr><td>{{ n.id }}</td><td>{{ n.source_ref }}</td><td>{{ n.space_tank }}</td><td>{{ n.description }}</td><td>{{ n.review_action }}</td><td>{{ n.defer_note }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+
+      <div class="grid-2">
+        <div class="card glass-elev">
+          <h3>Vessels ({{ vessels|length }}) & Events ({{ events|length }})</h3>
+          {% for v in vessels %}<div class="audit-item"><strong>{{ v.id }}</strong> {{ v.name }} ({{ v.imo }}) — {{ v.vessel_type }}</div>{% endfor %}
+          {% for ev in events %}<div class="audit-item"><strong>{{ ev.id }}</strong> [{{ ev.code }}] {{ ev.vessel }} — {{ ev.title }} ({{ ev.phase }})</div>{% endfor %}
+        </div>
+        <div class="card glass-elev">
+          <h3>Standard Work Library (FR05)</h3>
+          {% for w in work_library %}
+            <div class="audit-item"><strong>{{ w.code }}</strong> • <span class="muted">{{ w.discipline }}</span> — {{ w.template }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS, BOARD & SPARES -->
+    <section id="tab-execution" class="panel">
+      <div class="card glass-elev">
+        <h2>Author Job, Permit, Test & Closeout State (FR04, FR22, FR25–FR30)</h2>
+        <form onsubmit="save(event, 'job')" class="form-grid">
+          <input id="jNo" placeholder="Job no (e.g. J-042)" required />
+          <input id="jRev" placeholder="Spec rev (e.g. Rev 1)" />
+          <select id="jScope">{% for s in scope_states %}<option {{ 'selected' if s == 'Issued' else '' }}>{{ s }}</option>{% endfor %}</select>
+          <select id="jAward">{% for a in award_states %}<option {{ 'selected' if a == 'Awarded' else '' }}>{{ a }}</option>{% endfor %}</select>
+          <select id="jExec">{% for x in exec_states %}<option {{ 'selected' if x == 'In Progress' else '' }}>{{ x }}</option>{% endfor %}</select>
+          <select id="jCol">{% for c in board_columns %}<option>{{ c }}</option>{% endfor %}</select>
+          <input id="jCat" placeholder="Category (Hull/Steel/Machinery)" />
+          <input id="jSpace" placeholder="Space / Tank / Tag" />
+          <input id="jTitle" placeholder="Job description" required />
+          <input id="jSup" placeholder="Supply split" />
+          <input id="jDwg" placeholder="Drawing ref" />
+          <input id="jPerm" placeholder="Permit / Isolation status" />
+          <input id="jProg" type="number" min="0" max="100" placeholder="Progress %" />
+          <input id="jBlk" placeholder="Blocker (blank = none)" />
+          <input id="jTest" placeholder="Test / Witness / Punch" />
+          <input id="jPunch" placeholder="Punch item / carryover" />
+          <input id="jWar" placeholder="Warranty end / note" />
+          <button type="submit" class="marine-btn">Save Job</button>
+        </form>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Execution Board (New / Pending Approval / In Progress / Blocked / Completed)</h2>
+        <div class="board-grid">
+          {% for col in board_columns %}
+            <div class="col-box glass-elev">
+              <div class="col-title">{{ col }}</div>
+              {% for j in jobs if j.board_col == col %}
+                <div class="job-mini">
+                  <strong>{{ j.job_no }}</strong> ({{ j.rev }}) — {{ j.title }}<br />
+                  <span class="muted">{{ j.scope_state }} • {{ j.exec_state }} • {{ j.progress }}% • {{ j.pms_handoff }}</span>
+                  {% if j.blocker != 'None' %}<div style="color:var(--rose);margin-top:4px;">Blocker: {{ j.blocker }}</div>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Materials & Spares Tracker (FR14)</h2>
+        <form onsubmit="save(event, 'material')" class="form-grid">
+          <input id="mItem" placeholder="Material / spare item" required />
+          <input id="mJob" placeholder="Linked job no" />
+          <input id="mSup" placeholder="Owner / Yard supply" />
+          <input id="mQty" placeholder="Qty / order ref" />
+          <input id="mEta" placeholder="ETA / required date" />
+          <input id="mStat" placeholder="Status (Open / Partial / Onboard)" />
+          <button type="submit" class="hull-btn">Add Material</button>
+        </form>
+        {% if materials %}
+          <table>
+            <thead><tr><th>Item</th><th>Job</th><th>Supply</th><th>Qty</th><th>ETA</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for m in materials %}
+                <tr><td>{{ m.item }}</td><td>{{ m.job_no }}</td><td>{{ m.supply }}</td><td>{{ m.qty_req }}</td><td>{{ m.eta }}</td><td>{{ m.status }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- BIDS, VOS & CLOSEOUT -->
+    <section id="tab-commercial" class="panel">
+      <div class="grid-4">
+        <div class="card glass-elev"><div class="kpi-lbl">Award / Base</div><div class="kpi-num">${{ "{:,.0f}".format(comm.award_base) }}</div></div>
+        <div class="card glass-elev"><div class="kpi-lbl">Approved VOs</div><div class="kpi-num">${{ "{:,.0f}".format(comm.approved_delta) }}</div></div>
+        <div class="card glass-elev"><div class="kpi-lbl">Pending VOs</div><div class="kpi-num">${{ "{:,.0f}".format(comm.pending_delta) }}</div></div>
+        <div class="card glass-elev"><div class="kpi-lbl">Retention Hold</div><div class="kpi-num">${{ "{:,.0f}".format(comm.retention_hold) }}</div></div>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Yard Bid Comparison (FR08–FR09 — Blank Staging = Incomplete)</h2>
+        <form onsubmit="save(event, 'bid')" class="form-grid">
+          <input id="bYard" placeholder="Yard name" required />
+          <input id="bRev" placeholder="Spec rev (e.g. Rev 1)" />
+          <input id="bCur" placeholder="Currency (e.g. USD)" />
+          <input id="bRate" type="number" step="0.01" placeholder="Rate / unit (e.g. 35)" required />
+          <input id="bQty" type="number" step="0.01" placeholder="Qty (e.g. 100)" required />
+          <input id="bStg" type="number" step="0.01" placeholder="Staging (leave blank if unpriced)" />
+          <button type="submit" class="marine-btn">Add Bid</button>
+        </form>
+        {% if bids %}
+          <table>
+            <thead><tr><th>Yard</th><th>Rev</th><th>Rate × Qty</th><th>Staging</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for b in bids %}
+                <tr><td>{{ b.yard }}</td><td>{{ b.rev }}</td><td>{{ b.currency }} {{ b.rate }} × {{ b.qty }}</td><td>{{ b.staging }}</td><td><strong>${{ "{:,.0f}".format(b.total) }}</strong></td><td>{{ b.status }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+
+      <div class="card glass-elev">
+        <h2>Variations / Change Orders (FR18)</h2>
+        <form onsubmit="save(event, 'variation')" class="form-grid">
+          <input id="voRef" placeholder="VO ref (e.g. VO-004)" required />
+          <input id="voJob" placeholder="Job no (e.g. J-042)" />
+          <select id="voKind"><option>Addition</option><option>Omission</option><option>Cancellation</option><option>Zero-Cost Time</option></select>
+          <select id="voState">{% for vs in vo_states %}<option>{{ vs }}</option>{% endfor %}</select>
+          <input id="voDelta" type="number" step="0.01" placeholder="Delta USD (use - for omission)" required />
+          <input id="voRsn" placeholder="Reason / finding" />
+          <button type="submit" class="hull-btn">Save VO</button>
+        </form>
+        {% if variations %}
+          <table>
+            <thead><tr><th>Ref</th><th>Job</th><th>Type</th><th>State</th><th>Delta</th><th>Reason</th></tr></thead>
+            <tbody>
+              {% for v in variations %}
+                <tr><td>{{ v.ref }}</td><td>{{ v.job_no }}</td><td>{{ v.kind }}</td><td>{{ v.state }}</td><td>${{ "{:,.0f}".format(v.delta_usd) }}</td><td>{{ v.reason }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- WORKSPACE, EXPORT & DEMO -->
+    <section id="tab-governance" class="panel">
+      <div class="card glass-elev">
+        <h2>Workspace, Role Authority & Support Scope (FR31–FR34)</h2>
+        <form onsubmit="save(event, 'workspace')" class="form-grid">
+          <input id="wOrg" value="{{ workspace.org_name }}" placeholder="Organisation / workspace" />
+          <input id="wOwn" value="{{ workspace.owner_scope }}" placeholder="Owner / fleet scope" />
+          <input id="wCur" value="{{ workspace.currency }}" placeholder="Currency" />
+          <input id="wTz" value="{{ workspace.timezone }}" placeholder="Time zone" />
+          <input id="wLim" type="number" step="0.01" value="{{ workspace.approval_limit_usd }}" placeholder="Approval threshold (USD)" />
+          <input id="wSup" value="{{ workspace.support_access }}" placeholder="Support access & expiry" />
+          <button type="submit" class="marine-btn">Update Workspace</button>
+        </form>
+      </div>
+
+      <div class="card glass-elev">
+        <h2>JSON Export / Exit Manifest & Demo Sandbox (FR35–FR36)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="marine-btn" onclick="exportJson()">Generate JSON Export</button>
+          <button type="button" onclick="switchMode('demo')">Open Demo Sandbox</button>
+          <button type="button" onclick="resetDemo()">Reset Demo Sandbox</button>
+          <button type="button" onclick="switchMode('prod')">Return to Empty Production</button>
+        </div>
+        <textarea id="exportBox" readonly placeholder="Click 'Generate JSON Export' to inspect or copy workspace data & manifest..."></textarea>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CHART_DATA = [
+      { label: "Base", val: {{ comm.award_base|round(2) }}, top: "#0d9488", side: "#115e59", tag: "#134e4a", region: "indian_ocean", note: "Base Yard Award" },
+      { label: "+App VO", val: {{ comm.approved_delta|round(2) }}, top: "#d97706", side: "#92400e", tag: "#78350f", region: "singapore_strait", note: "Approved Variations" },
+      { label: "Pend VO", val: {{ comm.pending_delta|round(2) }}, top: "#0284c7", side: "#075985", tag: "#0c4a6e", region: "north_sea", note: "Pending Variations" },
+      { label: "Invoiced", val: {{ comm.invoiced|round(2) }}, top: "#7c3aed", side: "#5b21b6", tag: "#4c1d95", region: "gulf_coast", note: "Approved Invoiced" },
+      { label: "Forecast", val: {{ comm.total_docking_cost|round(2) }}, top: "#b45309", side: "#78350f", tag: "#451a03", region: "indian_ocean", note: "Total Docking Forecast" }
+    ];
+
+    const REGIONS = {
+      indian_ocean: { x: 2592, y: 858, scale: 2.1, label: "Indian Ocean / Colombo Corridor" },
+      singapore_strait: { x: 2892, y: 908, scale: 2.3, label: "Singapore Strait / Yard Hub" },
+      north_sea: { x: 1907, y: 410, scale: 2.2, label: "North Sea / Rotterdam Corridor" },
+      gulf_coast: { x: 845, y: 716, scale: 2.0, label: "Gulf & Atlantic Maritime Hub" }
+    };
+
+    const SECTION_LABELS = {
+      overview: "Overview",
+      phases: "Phases ({{ responsibilities|length }})",
+      fleet: "Fleet & Scope",
+      execution: "Jobs, Board & Spares",
+      commercial: "Bids, VOs & Closeout",
+      governance: "Workspace, Export & Demo"
+    };
+
+    let chartHitBoxes = [];
+    let loaderAnimId = null;
+
+    function drawAnchorLogo() {
+      const canvas = document.getElementById("anchorLogoCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 1024, 1024);
+
+      const bgGrad = ctx.createRadialGradient(320, 260, 80, 512, 512, 620);
+      bgGrad.addColorStop(0, "#164e63");
+      bgGrad.addColorStop(1, "#082f49");
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 944, 944, 220);
+      ctx.fill();
+
+      const buoyGrad = ctx.createRadialGradient(195, 175, 18, 235, 215, 105);
+      buoyGrad.addColorStop(0, "#fde047");
+      buoyGrad.addColorStop(0.55, "#d97706");
+      buoyGrad.addColorStop(1, "#78350f");
+      ctx.fillStyle = buoyGrad;
+      ctx.beginPath();
+      ctx.arc(235, 215, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#92400e";
+      ctx.stroke();
+
+      ctx.strokeStyle = "#15803d";
+      ctx.lineWidth = 14;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(185, 124);
+      ctx.quadraticCurveTo(142, 68, 178, 42);
+      ctx.moveTo(212, 120);
+      ctx.quadraticCurveTo(205, 64, 232, 48);
+      ctx.stroke();
+
+      const links = [
+        { x: 325, y: 280, rot: 0.56 },
+        { x: 386, y: 318, rot: 0.56 },
+        { x: 446, y: 356, rot: 0.56 },
+      ];
+      links.forEach((lk, idx) => {
+        ctx.save();
+        ctx.translate(lk.x, lk.y);
+        ctx.rotate(lk.rot);
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = idx % 2 === 0 ? "#eab308" : "#94a3b8";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 38, 20, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = "#16a34a";
+      ctx.beginPath();
+      ctx.arc(386, 318, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      const shaftGrad = ctx.createLinearGradient(490, 420, 565, 860);
+      shaftGrad.addColorStop(0, "#f59e0b");
+      shaftGrad.addColorStop(0.45, "#64748b");
+      shaftGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = shaftGrad;
+      ctx.beginPath();
+      ctx.roundRect(506, 445, 42, 415, 18);
+      ctx.fill();
+
+      ctx.lineWidth = 28;
+      ctx.strokeStyle = "#eab308";
+      ctx.beginPath();
+      ctx.arc(527, 402, 52, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath();
+      ctx.roundRect(370, 534, 314, 34, 15);
+      ctx.fill();
+
+      const flukeGrad = ctx.createLinearGradient(250, 660, 800, 880);
+      flukeGrad.addColorStop(0, "#0284c7");
+      flukeGrad.addColorStop(0.55, "#0d9488");
+      flukeGrad.addColorStop(1, "#0f766e");
+      ctx.strokeStyle = flukeGrad;
+      ctx.lineWidth = 44;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(527, 635, 250, 0.25, Math.PI - 0.25);
+      ctx.stroke();
+
+      ctx.fillStyle = "#0284c7";
+      ctx.beginPath();
+      ctx.moveTo(285, 735);
+      ctx.lineTo(232, 630);
+      ctx.lineTo(352, 668);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(769, 735);
+      ctx.lineTo(702, 668);
+      ctx.lineTo(822, 630);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById("costChartCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      chartHitBoxes = [];
+
+      const maxVal = Math.max(100, ...CHART_DATA.map((d) => Math.abs(d.val)));
+      const barW = 410;
+      const depth = 64;
+      const gap = 255;
+      const startX = 350;
+      const baseY = 1320;
+      const maxH = 880;
+
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(240, baseY);
+      ctx.lineTo(W - 240, baseY);
+      ctx.stroke();
+
+      CHART_DATA.forEach((d, i) => {
+        const h = Math.max(46, Math.round((Math.abs(d.val) / maxVal) * maxH));
+        const x = startX + i * (barW + gap);
+        const y = baseY - h;
+
+        const faceGrad = ctx.createLinearGradient(x, y, x, baseY);
+        faceGrad.addColorStop(0, d.top);
+        faceGrad.addColorStop(1, d.side);
+
+        ctx.fillStyle = d.side;
+        ctx.beginPath();
+        ctx.moveTo(x + barW, y);
+        ctx.lineTo(x + barW + depth, y - depth);
+        ctx.lineTo(x + barW + depth, baseY - depth);
+        ctx.lineTo(x + barW, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = d.top;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + depth, y - depth);
+        ctx.lineTo(x + barW + depth, y - depth);
+        ctx.lineTo(x + barW, y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = faceGrad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, h, 20);
+        ctx.fill();
+
+        const numText = "$" + Math.round(d.val).toLocaleString();
+        ctx.font = "800 62px 'Segoe UI', system-ui, sans-serif";
+        ctx.textAlign = "center";
+        const pillW = Math.max(290, ctx.measureText(numText).width + 64);
+        const pillH = 88;
+        const pillX = x + barW / 2 - pillW / 2;
+        const pillY = y - depth - 118;
+
+        ctx.fillStyle = d.tag;
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText(numText, x + barW / 2, pillY + 61);
+
+        ctx.font = "700 56px 'Segoe UI', system-ui, sans-serif";
+        ctx.fillStyle = "#1e293b";
+        ctx.fillText(d.label, x + barW / 2, baseY + 96);
+
+        chartHitBoxes.push({ idx: i, x1: x - 20, x2: x + barW + depth + 20, y1: pillY - 10, y2: baseY + 120 });
+      });
+    }
+
+    function handleChartClick(ev) {
+      const canvas = document.getElementById("costChartCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = ((ev.clientX - rect.left) / rect.width) * canvas.width;
+      const cy = ((ev.clientY - rect.top) / rect.height) * canvas.height;
+      const hit = chartHitBoxes.find((b) => cx >= b.x1 && cx <= b.x2 && cy >= b.y1 && cy <= b.y2);
+      if (hit) inspectBar(hit.idx);
+    }
+
+    function runAnimeBowLoader(onDone) {
+      const loader = document.getElementById("shipLoader");
+      const canvas = document.getElementById("animeBowCanvas");
+      if (!loader || !canvas) {
+        onDone();
+        return;
+      }
+      loader.classList.add("active");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const duration = 2500;
+      const start = performance.now();
+
+      function frame(now) {
+        const elapsed = now - start;
+        const t = Math.min(1, elapsed / duration);
+        ctx.clearRect(0, 0, W, H);
+
+        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.64);
+        sky.addColorStop(0, "#0b2545");
+        sky.addColorStop(0.55, "#1b4965");
+        sky.addColorStop(1, "#f59e0b");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.64);
+
+        const sunGlow = ctx.createRadialGradient(W * 0.5, H * 0.44, 60, W * 0.5, H * 0.44, 720);
+        sunGlow.addColorStop(0, "rgba(251, 191, 36, 0.72)");
+        sunGlow.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, W, H * 0.65);
+
+        const bobY = Math.sin(elapsed * 0.0065) * 28;
+        const roll = Math.sin(elapsed * 0.005) * 0.025;
+
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.56 + bobY);
+        ctx.rotate(roll);
+
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-16, -660, 32, 340);
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(0, -675, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.roundRect(-340, -340, 680, 260, 34);
+        ctx.fill();
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.roundRect(-270, -285, 540, 66, 16);
+        ctx.fill();
+
+        ctx.fillStyle = "#0c4a6e";
+        ctx.beginPath();
+        ctx.moveTo(-720, -90);
+        ctx.lineTo(0, -160);
+        ctx.lineTo(0, 420);
+        ctx.lineTo(-560, 290);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#0284c7";
+        ctx.beginPath();
+        ctx.moveTo(720, -90);
+        ctx.lineTo(0, -160);
+        ctx.lineTo(0, 420);
+        ctx.lineTo(560, 290);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 24;
+        ctx.beginPath();
+        ctx.moveTo(-640, 140);
+        ctx.quadraticCurveTo(0, 200, 640, 140);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(0, -160);
+        ctx.lineTo(0, 430);
+        ctx.stroke();
+
+        ctx.restore();
+
+        const sea = ctx.createLinearGradient(0, H * 0.60, 0, H);
+        sea.addColorStop(0, "#0d9488");
+        sea.addColorStop(0.5, "#075985");
+        sea.addColorStop(1, "#042f49");
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, H * 0.60, W, H * 0.40);
+
+        for (let w = 0; w < 5; w++) {
+          const wy = H * (0.64 + w * 0.075) + Math.sin(elapsed * 0.008 + w) * 14;
+          ctx.strokeStyle = w % 2 === 0 ? "#f59e0b" : "#2dd4bf";
+          ctx.lineWidth = 14 - w * 1.5;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 120) {
+            const crest = wy + Math.sin((x + elapsed * 0.45) * 0.004 + w) * 26;
+            if (x === 0) ctx.moveTo(x, crest);
+            else ctx.lineTo(x, crest);
+          }
+          ctx.stroke();
+        }
+
+        const gulls = [
+          { x: 960, y: 420, s: 1.0 },
+          { x: 1860, y: 290, s: 1.15 },
+          { x: 2680, y: 400, s: 0.95 },
+        ];
+        gulls.forEach((g, idx) => {
+          const gx = g.x + Math.sin(elapsed * 0.004 + idx) * 65;
+          const gy = g.y + Math.cos(elapsed * 0.006 + idx) * 25;
+          const flap = Math.sin(elapsed * 0.012 + idx) * 55;
+          ctx.save();
+          ctx.translate(gx, gy);
+          ctx.scale(g.s, g.s);
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 16;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-150, flap * 0.4);
+          ctx.quadraticCurveTo(-75, -90 - flap, 0, 0);
+          ctx.quadraticCurveTo(75, -90 - flap, 150, flap * 0.4);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        if (t < 1) {
+          loaderAnimId = requestAnimationFrame(frame);
+        } else {
+          loader.classList.remove("active");
+          onDone();
+        }
+      }
+
+      if (loaderAnimId) cancelAnimationFrame(loaderAnimId);
+      loaderAnimId = requestAnimationFrame(frame);
+    }
+
+    function replayGlassAnim(el) {
+      if (!el) return;
+      el.classList.remove("active-glass");
+      void el.offsetWidth;
+      el.classList.add("active-glass");
+    }
+
+    function toggleSelectedCard(cardEl) {
+      const wasSelected = cardEl.classList.contains("active-glass");
+      document.querySelectorAll(".interactive-card").forEach((c) => c.classList.remove("active-glass"));
+      if (!wasSelected) replayGlassAnim(cardEl);
+    }
+
+    function focusRegion(regionKey, customCaption, cardEl) {
+      document.querySelectorAll(".interactive-card").forEach((c) => c.classList.remove("active-glass"));
+      if (cardEl) replayGlassAnim(cardEl);
+
+      const r = REGIONS[regionKey];
+      const vp = document.getElementById("mapViewport");
+      const ring = document.getElementById("focusRing");
+      const cap = document.getElementById("mapCaption");
+      if (!r || !vp) return;
+
+      const tx = (1920 - r.x) * r.scale;
+      const ty = (832 - r.y) * r.scale;
+      vp.style.transform = `translate(${tx}px, ${ty}px) scale(${r.scale})`;
+
+      if (ring) {
+        ring.setAttribute("cx", r.x);
+        ring.setAttribute("cy", r.y);
+        ring.setAttribute("opacity", "1");
+      }
+      if (cap) {
+        cap.textContent = customCaption || `Zoomed to ${r.label}`;
+      }
+    }
+
+    function resetMapView() {
+      document.querySelectorAll(".interactive-card").forEach((c) => c.classList.remove("active-glass"));
+      const vp = document.getElementById("mapViewport");
+      const ring = document.getElementById("focusRing");
+      const cap = document.getElementById("mapCaption");
+      if (vp) vp.style.transform = "translate(0px, 0px) scale(1)";
+      if (ring) ring.setAttribute("opacity", "0");
+      if (cap) cap.textContent = "World view active • Click cards or graph bars to zoom & pan.";
+    }
+
+    function inspectBar(idx) {
+      const d = CHART_DATA[idx];
+      if (!d) return;
+      const cap = document.getElementById("chartCaption");
+      if (cap) {
+        cap.textContent = `${d.note}: $${Number(d.val).toLocaleString()} • Panning map to ${REGIONS[d.region]?.label || d.region}`;
+      }
+      focusRegion(d.region, `${d.note} ($${Number(d.val).toLocaleString()}) — ${REGIONS[d.region]?.label}`);
+    }
+
+    function toggleMenu(ev) {
+      ev.stopPropagation();
+      document.getElementById("navMenu").classList.toggle("open");
+    }
+
+    document.addEventListener("click", () => {
+      document.getElementById("navMenu").classList.remove("open");
+    });
+
+    function selectTabWithLoader(name) {
+      document.getElementById("navMenu").classList.remove("open");
+      runAnimeBowLoader(() => {
+        document.querySelectorAll(".menu-item").forEach((b) => {
+          const isMatch = b.dataset.tab === name;
+          b.classList.toggle("active", isMatch);
+          if (isMatch) replayGlassAnim(b);
+          else b.classList.remove("active-glass");
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          const isMatch = p.id === "tab-" + name;
+          p.classList.toggle("active", isMatch);
+          if (isMatch) replayGlassAnim(p);
+        });
+        document.getElementById("activeSectionTitle").textContent = SECTION_LABELS[name] || "Overview";
+        const u = new URL(window.location.href);
+        u.searchParams.set("tab", name);
+        history.replaceState(null, "", u.toString());
+        if (name === "overview") renderChart();
+      });
+    }
+
+    function state() {
+      const u = new URL(window.location.href);
+      return {
+        role: document.getElementById("roleSelect").value,
+        mode: document.getElementById("modeSelect").value,
+        theme: document.documentElement.getAttribute("data-theme") || "light",
+        tab: u.searchParams.get("tab") || "overview",
+      };
+    }
+
+    function go(nextTab) {
+      const s = state();
+      const u = new URL(window.location.href);
+      u.searchParams.set("role", s.role);
+      u.searchParams.set("mode", s.mode);
+      u.searchParams.set("theme", s.theme);
+      u.searchParams.set("tab", nextTab || s.tab);
+      window.location.href = u.toString();
+    }
+
+    function toggleTheme() {
+      const h = document.documentElement;
+      h.setAttribute("data-theme", h.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      go();
+    }
+
+    function switchMode(m) {
+      document.getElementById("modeSelect").value = m;
+      go();
+    }
+
+    async function save(e, type) {
+      e.preventDefault();
+      const s = state();
+      const payload = { type, mode: s.mode, role: s.role };
+
+      if (type === "workspace") {
+        Object.assign(payload, {
+          org_name: document.getElementById("wOrg").value,
+          owner_scope: document.getElementById("wOwn").value,
+          currency: document.getElementById("wCur").value,
+          timezone: document.getElementById("wTz").value,
+          approval_limit_usd: document.getElementById("wLim").value,
+          support_access: document.getElementById("wSup").value,
+        });
+      } else if (type === "vessel") {
+        Object.assign(payload, {
+          name: document.getElementById("vName").value,
+          imo: document.getElementById("vImo").value,
+          vessel_type: document.getElementById("vType").value,
+          owner: document.getElementById("vOwner").value,
+          yard: document.getElementById("vYard").value,
+          location: document.getElementById("vLoc").value,
+        });
+      } else if (type === "event") {
+        Object.assign(payload, {
+          vessel: document.getElementById("eVessel").value,
+          code: document.getElementById("eCode").value,
+          title: document.getElementById("eTitle").value,
+          phase: document.getElementById("ePhase").value,
+          survey_scope: document.getElementById("eSurvey").value,
+          day_0: document.getElementById("eDay0").value,
+          target_undock: document.getElementById("eUndock").value,
+          redelivery: document.getElementById("eRedel").value,
+          budget_usd: document.getElementById("eBudget").value,
+          owner_extra_usd: document.getElementById("eExtra").value,
+          invoiced_usd: document.getElementById("eInv").value,
+        });
+      } else if (type === "nomination") {
+        Object.assign(payload, {
+          source_ref: document.getElementById("nSrc").value,
+          space_tank: document.getElementById("nSpace").value,
+          description: document.getElementById("nDesc").value,
+          urgency: document.getElementById("nUrg").value,
+          proposer: document.getElementById("nProp").value,
+          review_action: document.getElementById("nAct").value,
+          defer_note: document.getElementById("nDef").value,
+        });
+      } else if (type === "job") {
+        Object.assign(payload, {
+          job_no: document.getElementById("jNo").value,
+          rev: document.getElementById("jRev").value,
+          scope_state: document.getElementById("jScope").value,
+          award_state: document.getElementById("jAward").value,
+          exec_state: document.getElementById("jExec").value,
+          board_col: document.getElementById("jCol").value,
+          category: document.getElementById("jCat").value,
+          space_tank: document.getElementById("jSpace").value,
+          title: document.getElementById("jTitle").value,
+          supply_split: document.getElementById("jSup").value,
+          drawing: document.getElementById("jDwg").value,
+          permit_status: document.getElementById("jPerm").value,
+          progress: document.getElementById("jProg").value,
+          blocker: document.getElementById("jBlk").value,
+          test_status: document.getElementById("jTest").value,
+          punch_item: document.getElementById("jPunch").value,
+          warranty_end: document.getElementById("jWar").value,
+        });
+      } else if (type === "bid") {
+        Object.assign(payload, {
+          yard: document.getElementById("bYard").value,
+          rev: document.getElementById("bRev").value,
+          currency: document.getElementById("bCur").value,
+          rate: document.getElementById("bRate").value,
+          qty: document.getElementById("bQty").value,
+          staging: document.getElementById("bStg").value,
+        });
+      } else if (type === "variation") {
+        Object.assign(payload, {
+          ref: document.getElementById("voRef").value,
+          job_no: document.getElementById("voJob").value,
+          kind: document.getElementById("voKind").value,
+          state: document.getElementById("voState").value,
+          delta_usd: document.getElementById("voDelta").value,
+          reason: document.getElementById("voRsn").value,
+        });
+      } else if (type === "material") {
+        Object.assign(payload, {
+          item: document.getElementById("mItem").value,
+          job_no: document.getElementById("mJob").value,
+          supply: document.getElementById("mSup").value,
+          qty_req: document.getElementById("mQty").value,
+          eta: document.getElementById("mEta").value,
+          status: document.getElementById("mStat").value,
+        });
+      }
+
+      const res = await fetch("/api/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) go(s.tab);
+    }
+
+    async function exportJson() {
+      const s = state();
+      const res = await fetch("/api/export?mode=" + encodeURIComponent(s.mode));
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById("exportBox").value = JSON.stringify(data, null, 2);
+      }
+    }
+
+    async function resetDemo() {
+      const res = await fetch("/api/reset-demo", { method: "POST" });
+      if (res.ok) {
+        document.getElementById("modeSelect").value = "demo";
+        go("governance");
+      }
+    }
+
+    (function init() {
+      drawAnchorLogo();
+      renderChart();
+      const t = new URL(window.location.href).searchParams.get("tab");
+      if (t && document.getElementById("tab-" + t)) {
+        document.querySelectorAll(".menu-item").forEach((b) => {
+          const isMatch = b.dataset.tab === t;
+          b.classList.toggle("active", isMatch);
+          b.classList.toggle("active-glass", isMatch);
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          const isMatch = p.id === "tab-" + t;
+          p.classList.toggle("active", isMatch);
+          p.classList.toggle("active-glass", isMatch);
+        });
+        document.getElementById("activeSectionTitle").textContent = SECTION_LABELS[t] || "Overview";
+      }
+    })();
+  </script>
+</body>
+</html>
