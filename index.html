@@ -7,48 +7,46 @@
   <style>
     :root {
       --bg-sea:
-        radial-gradient(circle at 14% 12%, rgba(217, 119, 6, 0.24), transparent 44%),
-        radial-gradient(circle at 86% 18%, rgba(2, 132, 199, 0.28), transparent 46%),
-        radial-gradient(circle at 50% 90%, rgba(13, 148, 136, 0.20), transparent 50%),
-        linear-gradient(160deg, #061826 0%, #0a2538 55%, #0e2d3f 100%);
-      --glass-card: rgba(11, 36, 54, 0.70);
-      --glass-elev: rgba(16, 49, 72, 0.70);
-      --glass-ctrl: rgba(21, 62, 90, 0.70);
-      --border: rgba(56, 189, 248, 0.24);
-      --text: #e0f2fe;
-      --muted: #93bcd6;
-      --brass: #d97706;
-      --copper: #b45309;
-      --sea: #0d9488;
-      --signal: #0284c7;
-      --rose: #be123c;
-      --btn-text: #fef3c7;
+        radial-gradient(circle at 12% 14%, rgba(217, 119, 6, 0.20), transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(20, 184, 166, 0.18), transparent 46%),
+        radial-gradient(circle at 52% 88%, rgba(99, 102, 241, 0.16), transparent 50%),
+        linear-gradient(155deg, #0b1624 0%, #112236 55%, #162a3d 100%);
+      --glass-card: rgba(18, 36, 56, 0.70);
+      --glass-elev: rgba(24, 47, 72, 0.70);
+      --glass-ctrl: rgba(31, 60, 90, 0.70);
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --muted: #9fb3c8;
+      --brass: #e0821d;
+      --copper: #c26a1a;
+      --sea: #14b8a6;
+      --signal: #38bdf8;
+      --btn-text: #0b1624;
       --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
-      --depth-elev: 0 20px 38px rgba(2, 12, 22, 0.48), 0 8px 16px rgba(13, 148, 136, 0.18), inset 0 1px 0 rgba(56, 189, 248, 0.20);
-      --depth-active: 0 24px 48px rgba(2, 12, 22, 0.58), 0 0 26px rgba(217, 119, 6, 0.34), inset 0 1px 0 rgba(245, 158, 11, 0.36);
+      --depth-elev: 0 18px 36px rgba(4, 10, 18, 0.45), 0 6px 14px rgba(20, 184, 166, 0.14), inset 0 1px 0 rgba(241, 245, 249, 0.14);
+      --depth-active: 0 22px 44px rgba(4, 10, 18, 0.56), 0 0 24px rgba(224, 130, 29, 0.30), inset 0 1px 0 rgba(251, 191, 36, 0.32);
     }
 
     html[data-theme="light"] {
       --bg-sea:
-        radial-gradient(circle at 14% 12%, rgba(180, 83, 9, 0.20), transparent 44%),
-        radial-gradient(circle at 86% 16%, rgba(3, 105, 161, 0.22), transparent 46%),
-        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.20), transparent 50%),
-        linear-gradient(160deg, #cde3ee 0%, #d9ebf2 55%, #cfe7e2 100%);
-      --glass-card: rgba(204, 228, 240, 0.70);
-      --glass-elev: rgba(190, 219, 234, 0.70);
-      --glass-ctrl: rgba(175, 209, 227, 0.70);
-      --border: rgba(12, 74, 110, 0.24);
-      --text: #0c283b;
-      --muted: #294c63;
-      --brass: #b45309;
-      --copper: #92400e;
-      --sea: #0f766e;
-      --signal: #0369a1;
-      --rose: #be123c;
-      --btn-text: #fef3c7;
+        radial-gradient(circle at 12% 12%, rgba(194, 106, 26, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(19, 111, 99, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(180, 130, 70, 0.14), transparent 50%),
+        linear-gradient(155deg, #f3ede2 0%, #ebe5d8 52%, #e2ece8 100%);
+      --glass-card: rgba(248, 244, 236, 0.70);
+      --glass-elev: rgba(241, 235, 224, 0.70);
+      --glass-ctrl: rgba(232, 225, 212, 0.70);
+      --border: rgba(20, 40, 60, 0.18);
+      --text: #14283c;
+      --muted: #475d73;
+      --brass: #c26a1a;
+      --copper: #9a4e10;
+      --sea: #136f63;
+      --signal: #1d5c8a;
+      --btn-text: #fdf8ef;
       --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
-      --depth-elev: 0 18px 34px rgba(12, 40, 59, 0.16), 0 6px 14px rgba(15, 118, 110, 0.12), inset 0 1px 0 rgba(245, 158, 11, 0.35);
-      --depth-active: 0 22px 42px rgba(12, 40, 59, 0.24), 0 0 24px rgba(180, 83, 9, 0.26), inset 0 1px 0 rgba(217, 119, 6, 0.50);
+      --depth-elev: 0 16px 32px rgba(20, 40, 60, 0.11), 0 6px 12px rgba(19, 111, 99, 0.09), inset 0 1px 0 rgba(255, 252, 245, 0.65);
+      --depth-active: 0 20px 40px rgba(20, 40, 60, 0.17), 0 0 22px rgba(194, 106, 26, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.45);
     }
 
     * { box-sizing: border-box; }
@@ -115,7 +113,7 @@
       left: -45%;
       width: 45%;
       height: 140%;
-      background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.32), rgba(13, 148, 136, 0.22), transparent);
+      background: linear-gradient(90deg, transparent, rgba(224, 130, 29, 0.28), rgba(20, 184, 166, 0.18), transparent);
       pointer-events: none;
       animation: prismSweep 1.35s ease-out;
     }
@@ -175,25 +173,25 @@
       cursor: pointer;
       transition: transform 0.22s var(--spring), background 0.2s ease;
     }
-    .menu-item:hover { background: rgba(217, 119, 6, 0.16); border-color: var(--border); transform: translateX(3px); }
+    .menu-item:hover { background: rgba(194, 106, 26, 0.14); border-color: var(--border); transform: translateX(3px); }
     .menu-item.active { background: linear-gradient(135deg, var(--brass), var(--sea)); color: var(--btn-text); }
 
     .logo-lockup { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 6px 12px rgba(12, 40, 59, 0.24));
+      filter: drop-shadow(0 6px 12px rgba(20, 40, 60, 0.20));
     }
     html[data-theme="dark"] .brand-logo {
       mix-blend-mode: normal;
       border-radius: 14px;
-      background: rgba(244, 241, 234, 0.90);
+      background: rgba(243, 237, 226, 0.92);
       padding: 3px;
     }
-    .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
 
     .pill {
       font-size: 11px;
@@ -261,12 +259,12 @@
       width: 100%;
       height: 270px;
       border-radius: 20px;
-      background: rgba(186, 216, 232, 0.52);
+      background: rgba(235, 229, 216, 0.56);
       border: 1px solid var(--border);
       overflow: hidden;
       position: relative;
     }
-    html[data-theme="dark"] .viz-box { background: rgba(12, 37, 56, 0.56); }
+    html[data-theme="dark"] .viz-box { background: rgba(18, 36, 56, 0.58); }
 
     #exportBox {
       width: 100%;
@@ -281,42 +279,59 @@
       border: 1px solid var(--border);
     }
 
-    #shipLoader {
+    /* Translucent Blur Glass Overlay for Logo Zoom-Pan Entry & Tab Switching */
+    #logoTransitionOverlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(12, 42, 62, 0.36);
+      background: rgba(20, 40, 60, 0.34);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      transition: opacity 0.35s ease;
     }
-    #shipLoader.active { display: flex; opacity: 1; }
+    #logoTransitionOverlay.active { display: flex; }
 
-    .loader-glass-card {
-      padding: 18px 22px;
-      border-radius: 28px;
-      background: rgba(15, 43, 64, 0.70);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      box-shadow: 0 24px 52px rgba(3, 15, 26, 0.48);
-      text-align: center;
-      width: min(480px, 92vw);
+    .logo-pan-stage {
+      width: 240px;
+      height: 240px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: rgba(248, 244, 236, 0.70);
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(194, 106, 26, 0.45);
+      box-shadow: 0 24px 54px rgba(20, 40, 60, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #zoomPanLogo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform-origin: center center;
+      will-change: transform;
     }
   </style>
 </head>
 <body>
   <canvas id="waterSurfaceCanvas" aria-hidden="true"></canvas>
 
-  <div id="shipLoader" class="active" role="status" aria-live="polite">
-    <div class="loader-glass-card">
-      <canvas id="animeBowCanvas" width="3840" height="2160" style="width:100%;height:auto;border-radius:18px;display:block;"></canvas>
-      <div id="loaderTitle" style="font-size:13px;font-weight:700;letter-spacing:0.03em;color:#f59e0b;margin-top:8px;">Captain Guiding Anchor into Drydock...</div>
-      <div style="font-size:11px;color:#93bcd6;margin-top:2px;">4K 3D Maritime Entry Sequence • 2.5s</div>
+  <!-- Zooming Pan of the Logo on Entry & Tab Switch -->
+  <div id="logoTransitionOverlay" class="active" role="status" aria-live="polite">
+    <div class="logo-pan-stage">
+      <img
+        id="zoomPanLogo"
+        src="./output.png"
+        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./output.jpg';}"
+        alt="Valad-DDops Zoom Pan Logo"
+      />
     </div>
+    <div id="transitionLabel" style="font-size:13px;font-weight:700;letter-spacing:0.03em;color:#f59e0b;margin-top:12px;">Valad-DDops</div>
   </div>
 
   <div class="shell">
@@ -335,7 +350,12 @@
         </div>
 
         <div class="logo-lockup">
-          <img src="./output.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./output.jpg';}" alt="Valad-DDops Logo" class="brand-logo" />
+          <img
+            src="./output.png"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./output.jpg';}"
+            alt="Valad-DDops Logo"
+            class="brand-logo"
+          />
           <span class="brand">Valad-DDops</span>
         </div>
 
@@ -358,7 +378,7 @@
           <option value="prod">Production</option>
           <option value="demo">Demo Sandbox</option>
         </select>
-        <button type="button" onclick="replayEntrySequence()">Replay Dock Entry</button>
+        <button type="button" onclick="replayLogoZoomPan()">Replay Logo Pan</button>
         <button type="button" id="themeBtn" onclick="toggleTheme()">Dark</button>
       </div>
     </header>
@@ -390,30 +410,30 @@
             <svg id="worldMap" viewBox="0 0 3840 1664" width="100%" height="100%" aria-label="4K World Maritime Map">
               <defs>
                 <linearGradient id="ocean4k" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0d4f73" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#07283d" stop-opacity="0.90" />
+                  <stop offset="0%" stop-color="#1b5e63" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#102a43" stop-opacity="0.90" />
                 </linearGradient>
                 <linearGradient id="landmass3d" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34" />
-                  <stop offset="100%" stop-color="#0d9488" stop-opacity="0.18" />
+                  <stop offset="0%" stop-color="#d97706" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.22" />
                 </linearGradient>
               </defs>
               <g id="mapViewport" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 1920px 832px;">
                 <rect x="0" y="0" width="3840" height="1664" fill="url(#ocean4k)" />
-                <line x1="0" y1="832" x2="3840" y2="832" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="18 18" />
-                <line x1="1920" y1="0" x2="1920" y2="1664" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="18 18" />
-                <path d="M480,288 L928,268 L1036,525 L800,716 L928,845 L1165,1011 L1024,1395 L832,1433 L780,1056 L608,780 L435,544 Z" fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
-                <path d="M1676,268 L2124,256 L2208,550 L1996,678 L2278,857 L2201,1267 L1958,1305 L1843,928 L1676,736 Z" fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
-                <path d="M2240,281 L3168,294 L3360,627 L3040,870 L2700,806 L2464,998 L2272,716 Z" fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
-                <ellipse cx="3123" cy="1254" rx="218" ry="140" fill="url(#landmass3d)" stroke="#0284c7" stroke-opacity="0.45" stroke-width="5" />
-                <circle id="pin-north_sea" cx="1907" cy="410" r="24" fill="#0284c7" stroke="#eab308" stroke-width="5" />
-                <text x="1907" y="362" text-anchor="middle" fill="#f59e0b" font-size="44" font-weight="700">North Sea</text>
-                <circle id="pin-indian_ocean" cx="2592" cy="858" r="24" fill="#d97706" stroke="#fde047" stroke-width="5" />
-                <text x="2592" y="936" text-anchor="middle" fill="#fbbf24" font-size="44" font-weight="700">Indian Ocean</text>
-                <circle id="pin-singapore_strait" cx="2892" cy="908" r="24" fill="#0d9488" stroke="#f59e0b" stroke-width="5" />
-                <text x="2960" y="986" text-anchor="middle" fill="#2dd4bf" font-size="44" font-weight="700">Singapore</text>
-                <circle id="pin-gulf_coast" cx="845" cy="716" r="24" fill="#b45309" stroke="#fbbf24" stroke-width="5" />
-                <text x="845" y="668" text-anchor="middle" fill="#fb923c" font-size="44" font-weight="700">Gulf / Atlantic</text>
+                <line x1="0" y1="832" x2="3840" y2="832" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="18 18" />
+                <line x1="1920" y1="0" x2="1920" y2="1664" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="18 18" />
+                <path d="M480,288 L928,268 L1036,525 L800,716 L928,845 L1165,1011 L1024,1395 L832,1433 L780,1056 L608,780 L435,544 Z" fill="url(#landmass3d)" stroke="#d97706" stroke-opacity="0.48" stroke-width="5" />
+                <path d="M1676,268 L2124,256 L2208,550 L1996,678 L2278,857 L2201,1267 L1958,1305 L1843,928 L1676,736 Z" fill="url(#landmass3d)" stroke="#d97706" stroke-opacity="0.48" stroke-width="5" />
+                <path d="M2240,281 L3168,294 L3360,627 L3040,870 L2700,806 L2464,998 L2272,716 Z" fill="url(#landmass3d)" stroke="#d97706" stroke-opacity="0.48" stroke-width="5" />
+                <ellipse cx="3123" cy="1254" rx="218" ry="140" fill="url(#landmass3d)" stroke="#d97706" stroke-opacity="0.48" stroke-width="5" />
+                <circle id="pin-north_sea" cx="1907" cy="410" r="24" fill="#14b8a6" stroke="#fbbf24" stroke-width="5" />
+                <text x="1907" y="362" text-anchor="middle" fill="#fbbf24" font-size="44" font-weight="700">North Sea</text>
+                <circle id="pin-indian_ocean" cx="2592" cy="858" r="24" fill="#d97706" stroke="#fde68a" stroke-width="5" />
+                <text x="2592" y="936" text-anchor="middle" fill="#fde68a" font-size="44" font-weight="700">Indian Ocean</text>
+                <circle id="pin-singapore_strait" cx="2892" cy="908" r="24" fill="#14b8a6" stroke="#fbbf24" stroke-width="5" />
+                <text x="2960" y="986" text-anchor="middle" fill="#5eead4" font-size="44" font-weight="700">Singapore</text>
+                <circle id="pin-gulf_coast" cx="845" cy="716" r="24" fill="#c26a1a" stroke="#fde68a" stroke-width="5" />
+                <text x="845" y="668" text-anchor="middle" fill="#fdba74" font-size="44" font-weight="700">Gulf / Atlantic</text>
                 <circle id="focusRing" cx="1920" cy="832" r="88" fill="none" stroke="#d97706" stroke-width="9" opacity="0" />
               </g>
             </svg>
@@ -576,7 +596,7 @@
     };
 
     let chartHitBoxes = [];
-    let loaderAnimId = null;
+    let panAnimId = null;
 
     (function initWaterSurface() {
       const canvas = document.getElementById("waterSurfaceCanvas");
@@ -600,7 +620,7 @@
           r: 5 + strength * 4,
           maxR: 68 + Math.min(85, speed * 1.4) + strength * 24,
           alpha: Math.min(0.65, 0.28 + speed * 0.008 + strength * 0.16),
-          hue: ripples.length % 3 === 0 ? "#d97706" : (ripples.length % 2 === 0 ? "#0d9488" : "#0284c7")
+          hue: ripples.length % 3 === 0 ? "#d97706" : (ripples.length % 2 === 0 ? "#14b8a6" : "#38bdf8")
         });
         if (speed > 2 || strength > 0) {
           droplets.push({
@@ -652,7 +672,7 @@
           if (dr.life <= 0) { droplets.splice(j, 1); continue; }
           ctx.save();
           ctx.globalAlpha = dr.life * 0.55;
-          ctx.fillStyle = "#0284c7";
+          ctx.fillStyle = "#14b8a6";
           ctx.beginPath(); ctx.arc(dr.x, dr.y, dr.size, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
@@ -685,17 +705,17 @@
       chartHitBoxes = [];
 
       const bars = [
-        { label: "Base", val: comm.base, top: "#0d9488", side: "#115e59", tag: "#134e4a", numColor: "#f59e0b", region: "indian_ocean", note: "Base Yard Award" },
-        { label: "+App VO", val: comm.appVo, top: "#d97706", side: "#92400e", tag: "#78350f", numColor: "#fde68a", region: "singapore_strait", note: "Approved Variations" },
-        { label: "Pend VO", val: comm.pendVo, top: "#0284c7", side: "#075985", tag: "#0c4a6e", numColor: "#f59e0b", region: "north_sea", note: "Pending Variations" },
-        { label: "Invoiced", val: comm.inv, top: "#0369a1", side: "#0c4a6e", tag: "#1e3a8a", numColor: "#f59e0b", region: "gulf_coast", note: "Approved Invoiced" },
-        { label: "Forecast", val: comm.totalForecast, top: "#b45309", side: "#78350f", tag: "#451a03", numColor: "#fbbf24", region: "indian_ocean", note: "Total Docking Forecast" }
+        { label: "Base", val: comm.base, top: "#136f63", side: "#0f5249", tag: "#0f5249", numColor: "#fbbf24", region: "indian_ocean", note: "Base Yard Award" },
+        { label: "+App VO", val: comm.appVo, top: "#c26a1a", side: "#8c4a0f", tag: "#8c4a0f", numColor: "#fef3c7", region: "singapore_strait", note: "Approved Variations" },
+        { label: "Pend VO", val: comm.pendVo, top: "#1d5c8a", side: "#133f60", tag: "#133f60", numColor: "#fbbf24", region: "north_sea", note: "Pending Variations" },
+        { label: "Invoiced", val: comm.inv, top: "#2b6e66", side: "#1c4b45", tag: "#1c4b45", numColor: "#fbbf24", region: "gulf_coast", note: "Approved Invoiced" },
+        { label: "Forecast", val: comm.totalForecast, top: "#9a4e10", side: "#6b3509", tag: "#6b3509", numColor: "#fde68a", region: "indian_ocean", note: "Total Docking Forecast" }
       ];
 
       const maxVal = Math.max(100, ...bars.map((d) => Math.abs(d.val)));
       const barW = 410, depth = 64, gap = 255, startX = 350, baseY = 1320, maxH = 880;
 
-      ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 6;
+      ctx.strokeStyle = "#136f63"; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(240, baseY); ctx.lineTo(W - 240, baseY); ctx.stroke();
 
       bars.forEach((d, i) => {
@@ -727,7 +747,7 @@
         ctx.fillText(numText, x + barW / 2, pillY + 61);
 
         ctx.font = "700 56px 'Segoe UI', system-ui, sans-serif";
-        ctx.fillStyle = "#0c283b";
+        ctx.fillStyle = "#14283c";
         ctx.fillText(d.label, x + barW / 2, baseY + 96);
 
         chartHitBoxes.push({ idx: i, bar: d, x1: x - 20, x2: x + barW + depth + 20, y1: pillY - 10, y2: baseY + 120 });
@@ -747,161 +767,42 @@
       }
     }
 
-    function runDockingSequence(customTitle, onDone) {
-      const loader = document.getElementById("shipLoader");
-      const canvas = document.getElementById("animeBowCanvas");
-      const titleEl = document.getElementById("loaderTitle");
-      if (titleEl && customTitle) titleEl.textContent = customTitle;
-      if (!loader || !canvas) return onDone && onDone();
+    /* Zooming Pan of the Logo (output.png) for Entry and Tab Switches */
+    function runLogoZoomPan(labelText, onDone) {
+      const overlay = document.getElementById("logoTransitionOverlay");
+      const logoImg = document.getElementById("zoomPanLogo");
+      const labelEl = document.getElementById("transitionLabel");
+      if (labelEl && labelText) labelEl.textContent = labelText;
+      if (!overlay || !logoImg) return onDone && onDone();
 
-      loader.classList.add("active");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      const duration = 2500, start = performance.now();
+      overlay.classList.add("active");
+      const duration = 2500;
+      const start = performance.now();
 
-      function frame(now) {
+      function step(now) {
         const elapsed = now - start;
-        const t = Math.min(1, elapsed / duration);
-        const dockEase = 1 - Math.pow(1 - t, 2.4);
-        ctx.clearRect(0, 0, W, H);
+        const p = Math.min(1, elapsed / duration);
+        // Smooth pan across the emblem while zooming in and settling
+        const panX = Math.sin(p * Math.PI * 1.5) * 18;
+        const panY = Math.cos(p * Math.PI) * 14 - 7;
+        const scale = 1.05 + Math.sin(p * Math.PI) * 0.42;
+        logoImg.style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
 
-        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
-        sky.addColorStop(0, "#081d33");
-        sky.addColorStop(0.58, "#134263");
-        sky.addColorStop(1, "#b45309");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, H * 0.58);
-
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(2420, 760, 1420, 560);
-        ctx.fillStyle = "#d97706";
-        ctx.fillRect(2420, 745, 1420, 24);
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 22;
-        ctx.beginPath();
-        ctx.moveTo(2860, 745); ctx.lineTo(2980, 340); ctx.lineTo(3520, 340);
-        ctx.stroke();
-
-        const shipX = 760 + dockEase * 620;
-        const shipY = 920 + Math.sin(elapsed * 0.006) * 18;
-
-        ctx.save();
-        ctx.translate(shipX, shipY);
-
-        const hullGrad = ctx.createLinearGradient(0, -240, 0, 280);
-        hullGrad.addColorStop(0, "#0284c7");
-        hullGrad.addColorStop(1, "#082f49");
-        ctx.fillStyle = hullGrad;
-        ctx.beginPath();
-        ctx.moveTo(-420, -140);
-        ctx.lineTo(780, -140);
-        ctx.lineTo(960, 40);
-        ctx.lineTo(680, 220);
-        ctx.lineTo(-340, 220);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = "#d97706";
-        ctx.lineWidth = 22;
-        ctx.beginPath();
-        ctx.moveTo(-360, 110);
-        ctx.lineTo(840, 110);
-        ctx.stroke();
-
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.roundRect(120, -290, 380, 155, 24);
-        ctx.fill();
-        ctx.fillStyle = "#d97706";
-        ctx.fillRect(160, -245, 290, 36);
-
-        const capX = 760;
-        const capY = -140;
-        const armAngle = Math.sin(elapsed * 0.008) * 0.18 + 0.35;
-        ctx.save();
-        ctx.translate(capX, capY - 125);
-        ctx.rotate(armAngle);
-        ctx.strokeStyle = "#d97706";
-        ctx.lineWidth = 20;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(115, 45);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.roundRect(capX - 28, capY - 145, 56, 125, 18);
-        ctx.fill();
-        ctx.fillStyle = "#d97706";
-        ctx.beginPath();
-        ctx.arc(capX, capY - 175, 28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#0284c7";
-        ctx.beginPath();
-        ctx.roundRect(capX - 42, capY - 205, 84, 18, 8);
-        ctx.fill();
-
-        const dropOffset = Math.min(430, dockEase * 430);
-        const hawseX = 870;
-        const hawseY = 40;
-        const ancY = hawseY + 90 + dropOffset;
-
-        ctx.strokeStyle = "#d97706";
-        ctx.lineWidth = 14;
-        ctx.setLineDash([28, 14]);
-        ctx.beginPath();
-        ctx.moveTo(hawseX, hawseY);
-        ctx.lineTo(hawseX, ancY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.strokeStyle = "#f59e0b";
-        ctx.lineWidth = 18;
-        ctx.beginPath();
-        ctx.moveTo(hawseX, ancY); ctx.lineTo(hawseX, ancY + 115);
-        ctx.moveTo(hawseX - 42, ancY + 24); ctx.lineTo(hawseX + 42, ancY + 24);
-        ctx.stroke();
-        ctx.strokeStyle = "#0284c7";
-        ctx.lineWidth = 20;
-        ctx.beginPath();
-        ctx.arc(hawseX, ancY + 75, 54, 0.25, Math.PI - 0.25);
-        ctx.stroke();
-
-        ctx.restore();
-
-        const sea = ctx.createLinearGradient(0, H * 0.56, 0, H);
-        sea.addColorStop(0, "#0d9488");
-        sea.addColorStop(0.55, "#075985");
-        sea.addColorStop(1, "#042f49");
-        ctx.fillStyle = sea;
-        ctx.fillRect(0, H * 0.56, W, H * 0.44);
-
-        const splashX = shipX + 870;
-        const splashY = shipY + 150;
-        ctx.strokeStyle = "#d97706";
-        ctx.lineWidth = 10;
-        for (let ring = 1; ring <= 3; ring++) {
-          const rad = (ring * 75 + ((elapsed * 0.14) % 90));
-          ctx.beginPath();
-          ctx.ellipse(splashX, splashY, rad * 1.4, rad * 0.35, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        if (t < 1) {
-          loaderAnimId = requestAnimationFrame(frame);
+        if (p < 1) {
+          panAnimId = requestAnimationFrame(step);
         } else {
-          loader.classList.remove("active");
+          logoImg.style.transform = "translate(0px, 0px) scale(1)";
+          overlay.classList.remove("active");
           if (onDone) onDone();
         }
       }
 
-      if (loaderAnimId) cancelAnimationFrame(loaderAnimId);
-      loaderAnimId = requestAnimationFrame(frame);
+      if (panAnimId) cancelAnimationFrame(panAnimId);
+      panAnimId = requestAnimationFrame(step);
     }
 
-    function replayEntrySequence() {
-      runDockingSequence("Captain Guiding Anchor into Drydock...", null);
+    function replayLogoZoomPan() {
+      runLogoZoomPan("Valad-DDops", null);
     }
 
     function replayGlassAnim(el) {
@@ -936,7 +837,8 @@
 
     function selectTabWithLoader(name) {
       document.getElementById("navMenu").classList.remove("open");
-      runDockingSequence("Docking & Navigating to " + (name.charAt(0).toUpperCase() + name.slice(1)) + "...", () => {
+      const niceTitle = name === "phases" ? document.getElementById("phasesMenuBtn").textContent : (name.charAt(0).toUpperCase() + name.slice(1));
+      runLogoZoomPan(niceTitle, () => {
         document.querySelectorAll(".menu-item").forEach((b) => {
           const match = b.dataset.tab === name;
           b.classList.toggle("active", match);
@@ -947,7 +849,7 @@
           p.classList.toggle("active", match);
           if (match) replayGlassAnim(p);
         });
-        document.getElementById("activeSectionTitle").textContent = name === "phases" ? document.getElementById("phasesMenuBtn").textContent : (name.charAt(0).toUpperCase() + name.slice(1));
+        document.getElementById("activeSectionTitle").textContent = niceTitle;
         renderAll();
       });
     }
@@ -1069,7 +971,7 @@
     }
 
     renderAll();
-    runDockingSequence("Captain Guiding Anchor into Drydock...", null);
+    runLogoZoomPan("Valad-DDops", null);
   </script>
 </body>
 </html>
